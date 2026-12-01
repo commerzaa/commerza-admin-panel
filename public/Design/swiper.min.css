@@ -1,0 +1,34 @@
+div#widget-earnings .swiper-wrapper {
+    display: flex;
+}
+
+div#widget-earnings .swiper-wrapper .swiper-slide {
+    font-weight: 500;
+    background-color: #F2F4F4;
+    height: auto;
+    color: #828D99;
+    cursor: pointer;
+    background-color: rgba(0,0,0,.2);
+    padding: 1.3rem 2rem !important;
+}
+div#widget-earnings .wrapper-content.active {
+    display: block;
+}
+
+div#widget-earnings .wrapper-content {
+    display: none;
+}
+div#widget-earnings .widget-earnings-swiper {
+    overflow: hidden;
+}
+div#widget-earnings .swiper-slide-active {
+    background-color: #5A8DEE !important;
+    box-shadow: 0 2px 6px 0 rgba(90,141,238,.6);
+    color: #fff !important;
+}
+div#widget-earnings .swiper-text {
+    width: max-content;
+}
+#widget-earnings .wrapper-content.active {
+    display: block;
+}

@@ -1,0 +1,128 @@
+@font-face {
+    font-family: 'Rubik-Light';
+    src: url('../fonts/Rubik-Light.ttf') format('truetype');
+}
+
+body {
+  font-family: 'Rubik-Light';
+    font-size: 1.0rem;
+    background: linear-gradient(135deg,#667eea,#764ba2) !important;
+    height: 100vh;
+}
+
+a:hover {
+    text-decoration: underline !important;
+}
+
+a {
+    cursor: pointer;
+        color: #3f6ad8;
+}
+
+.login-page-wrp {
+    position: fixed;
+    padding:10px 15px;
+    z-index: 9;
+    height: auto;
+    overflow: hidden;
+    outline: 0;
+    width: 500px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0.76875rem 2.4875rem rgba(52,58,64,.3), 0 1.3375rem 1.70625rem rgba(52,58,64,.3), 0 0.55rem 0.53125rem rgba(0,0,0,.05), 0 0.225rem 0.4375rem rgba(52,58,64,.3);
+    background: #ffffff;
+    border-radius: 5px;
+    color: #495057;
+    font-size: 1rem;
+    overflow: inherit;
+}
+
+.checkbox-field {
+    display: flex;
+}
+
+[class*="-field"] > input {
+    display: block;
+    width: 100%;
+    height: calc(2.25rem + 2px);
+    padding: .375rem .75rem;
+    font-weight: 400;
+    line-height: 1.5;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+}
+
+.recover-password-wrp {
+    padding: 0.8rem 1.5rem;
+    display: block;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.inner-login-page {
+    padding: 1.5rem;
+}
+
+a.recover-password-link {
+    font-size: 80%;
+    color: #3f6ad8 !important;
+}
+
+input[type="button"], input[type="submit"] {
+    background: #4559dc;
+    color: #fff;
+}
+
+.login-header-logo-wrp {
+    position: absolute;
+    text-align: center;
+    left: 50%;
+    transform: translateX(-50%);
+    top: -70px;
+}
+
+    .login-header-logo-wrp img {
+        width: 150px;
+    }
+
+p.login-copyright {
+    margin: 0;
+    text-align: center;
+    position: relative;
+    top: 50px;
+    color: #fff;
+    font-size: 80%;
+}
+
+@media (max-width: 767px) {
+    .login-page-wrp {
+        width: 90%;
+    }
+
+    button.btn.btn-login {
+        font-size: 0.8rem;
+    }
+}
+
+/**********fORGET PASSWORD******************/
+.forget-password {
+}
+
+    .forget-password .forget-header-top {
+        padding: 1.5rem;
+        background: #f8f9fa;
+        border-bottom: 1px solid #e9ecef;
+        padding-bottom: 0;
+    }
+
+    .forget-password p.login-copyright {
+        position: absolute;
+        bottom: -50px;
+        width: 100%;
+        top: unset;
+        text-align: center;
+    }
+/**********fORGET PASSWORD******************/

@@ -1,0 +1,278 @@
+
+    div#myDiv {
+        background: #272d48 !important;
+        min-height: 500px;
+        padding: 30px 15px;
+    }
+
+    .indicate-color-cls {
+        display: flex;
+        float: right;
+        margin-right: 15px;
+    }
+
+        .indicate-color-cls li:last-child {
+            margin-right: 0;
+        }
+
+        .indicate-color-cls li {
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+    .tree-hover-dv {
+        display: none;
+    }
+
+        .tree-hover-dv.show-tree-detail {
+            display: block;
+        }
+
+    .tree-hover-dv {
+        width: 250px;
+        background: #1a233a;
+        z-index: 9999 !important;
+        position: absolute;
+        left: 78px;
+        top: -65px;
+        border-radius: 4px;
+        border-radius: 5px;
+    }
+
+    /*****************************/
+    .indicate-color-cls li.black figure {
+        background: #1a1a1a;
+    }
+
+    .indicate-color-cls li h3 {
+        font-size: 16px;
+        font-weight: 500;
+        float: left;
+        margin-left: 7px;
+        margin-bottom: 0;
+        color: #8A99B5;
+    }
+
+    .indicate-color-cls li figure {
+        height: 18px;
+        width: 18px;
+        float: left;
+        border-radius: 50%;
+        margin: auto;
+    }
+
+    .indicate-color-cls li.green figure {
+        background: #00c100;
+    }
+
+    .indicate-color-cls li.Red figure {
+        background: #f00;
+    }
+
+    .indicate-color-cls li.grey-cls figure {
+        background: #bababa;
+    }
+
+    body #tree_div .node, #tree_div .username {
+        overflow: visible !important;
+    }
+
+    .username {
+    }
+
+    .modal-dialog {
+        width: 60% !important;
+        margin: 30px auto;
+    }
+
+    .modal-content {
+        width: 100% !important;
+        padding: 0;
+    }
+
+    #myModal .table.table-open-cls tr td {
+        border-bottom: 1px solid #ededed;
+    }
+
+    #myModal .table.table-open-cls tr:nth-child(odd) td {
+        background: #fff;
+    }
+
+    .panel {
+        background-color: #ccc !important;
+    }
+
+    #myModal .table.table-open-cls tr:nth-child(even) td {
+        background: #fffbea;
+    }
+
+    #myModal .table.table-open-cls tr td span {
+        font-weight: 600;
+    }
+
+    .gobackfromtree {
+        height: 20px !important;
+        width: 20px !important;
+    }
+
+    .viewdetails {
+        font-size: 19px;
+        position: relative;
+        left: 2px;
+        top: 4px;
+    }
+
+    .scroll-add-cls .scroll-pnl-cls {
+        width: 100% !important;
+    }
+
+    .scroll-add-cls {
+        overflow: scroll !important;
+    }
+
+    ul#testtable {
+        overflow: auto;
+        height: 400px;
+    }
+
+    #tree_div td {
+        text-align: center;
+        vertical-align: top;
+        padding: 0;
+    }
+
+    #tree_div .node {
+        margin-bottom: -5px;
+        color: #428bca;
+    }
+
+    #tree_div .left {
+        border-right: 1px solid #464d5c;
+        border-top: none;
+    }
+
+    #tree_div .right {
+        border-left: 2px solid white;
+    }
+
+    #tree_div .line {
+        height: 13px;
+        width: 1px;
+    }
+
+    #tree_div .top {
+        border-top: 1px solid #464d5c;
+    }
+
+    #tree_div .username {
+        overflow: hidden;
+        width: auto;
+        color: #FFFFFF;
+        background: #1a233a;
+        position: relative;
+        border-radius: 2px;
+        display: inline-flex;
+        padding: 5px 9px;
+    }
+
+    /*.table-responsive {
+        min-height: 600px;
+    }*/
+
+    #tree_div .down {
+        background-color: #464d5c;
+        margin: 0px auto;
+    }
+
+    #tree_div .node {
+        font-size: 12px !important;
+        color: #428bca;
+    }
+
+    .username .bx {
+        margin-right: 6px;
+        font-size: 18px;
+    }
+
+    .username {
+        display: flex;
+        align-items: center;
+    }
+
+    #tree_div .node {
+        display: inline-block;
+        width: 105px !important;
+        margin: 0px 6px -10px;
+        z-index: 10;
+        overflow: hidden !important;
+        word-break: break-all !important;
+    }
+
+    .tree_icon {
+        height: 50px !important;
+        width: 50px !important;
+        border-radius: 50% !important;
+        background-color: white;
+        border: 2px solid #454552 !important;
+        background-color: white;
+        border: 2px solid #454552 !important;
+        margin-left: 20px;
+        margin-bottom: 5px;
+    }
+
+    .mb-0 {
+        margin-bottom: 0 !important;
+    }
+
+    .imgdowns i {
+        margin-left: 5px;
+        font-size: 18px;
+    }
+
+    #tree_div .right.top {
+        border-left: 1px solid #464d5c;
+        border-top: 1px solid #464d5c;
+    }
+
+    #tree_div .right {
+        border: none;
+    }
+
+    .info-icon-tree {
+        width: 12px;
+        margin-right: 3px;
+    }
+
+    .panel #tree_div td {
+        padding: 0;
+    }
+
+    .visibilty-hidden {
+        visibility: hidden !important;
+    }
+
+    .panel .tbl-tree-hover tr td {
+        padding: 5px !important;
+    }
+
+    #myDiv.fullscreen {
+        z-index: 9999;
+        width: 100%;
+        height: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+    }
+
+    .tree-hover-dv td {
+        border-top: 1px solid #464d5c;
+    }
+
+    .tree-hover-dv th {
+        border-top: none;
+    }
+
+    table#tree_div a {
+        color: #5a8ced;
+    }

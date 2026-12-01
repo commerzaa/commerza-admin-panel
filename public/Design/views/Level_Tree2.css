@@ -1,0 +1,705 @@
+
+    /*.modal-content {
+        border: 2px SOLID #000;
+        padding: 13px !important;
+        background: #fff !important;
+        color: #000;
+    }*/
+
+
+
+    .table-responsive {
+    min-height: 500px;
+}
+
+    .imgdowns i {
+        color: #5a8ced !important;
+        font-size: 18px !important;
+    }
+
+    .visibilty-hidden {
+        visibility: hidden !important;
+    }
+
+    .fa {
+        display: inline-block;
+        font: normal normal normal 14px/1 FontAwesome;
+        font-size: inherit;
+        text-rendering: auto;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    .member .metaInfo .divInfo div:first-child {
+        font-size: 18px !important;
+    }
+
+    .treview-heading {
+        padding-bottom: 5px !important;
+    }
+
+    .member .metaInfo .divInfo {
+        background-color: #1b84e7;
+        background-image: linear-gradient(to right, #1b84e7 0%, #5555f2 100%);
+        color: #fff;
+        height: auto;
+        padding: 3px;
+    }
+
+    .bineruy_level_two {
+       
+    }
+
+    .member .metaInfo {
+        position: fixed;
+        bottom: 100%;
+        left: 0px;
+        right: 0px;
+        margin: auto;
+        width: 563px;
+        height: auto;
+        top: 20px;
+        z-index: 9999999 !important;
+        font-family: Arial;
+    }
+
+    .member .metaInfo {
+        position: absolute;
+        bottom: 100%;
+        left: -11%;
+        width: 69%;
+        height: auto;
+        top: 60px;
+    }
+
+        .member .metaInfo table td {
+            color: #000;
+            padding: 5px;
+            background: #fff;
+            font-size: 12px;
+        }
+
+
+        .member .metaInfo .divInfo div:first-child {
+            font-size: 18px;
+        }
+
+        .member .metaInfo .detail-row-col {
+            background: #fff;
+            width: 49%;
+            display: inline-block;
+            margin-right: 5px;
+            vertical-align: top;
+            border: 1px solid #c7c7c7;
+            padding: 5px;
+            height: 238px;
+        }
+
+    .table > thead > tr > th, .table > tfoot > tr > th {
+        color: #3b4354;
+        font-size: 12px;
+    }
+
+    .member .metaInfo .detail-row-col dt {
+        font-size: 12px;
+        text-align: left;
+        font-weight: 100;
+        float: left;
+        border-left: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        width: 60%;
+        color: #000;
+        margin: 0;
+        padding: 5px 3px;
+    }
+
+        .member .metaInfo .detail-row-col dt:nth-child(even) {
+            width: 40%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+
+    .imgdowns {
+        position: absolute;
+        top: 7px;
+        right: -34px;
+        height: 90px;
+        width: 34px;
+    }
+
+    .member .imgMem {
+        position: relative;
+    }
+
+    .line.down {
+        width: 2px;
+        height: 20px;
+        background: #9fa2a7;
+        margin: auto;
+    }
+
+    .modal-content {
+        width: 100% !important;
+        padding: 0;
+    }
+
+    #myModal-tree .table.table-open-cls tr td {
+        border-bottom: 1px solid #ededed;
+    }
+
+    #myModal-tree .table.table-open-cls tr:nth-child(odd) td {
+        background: #fff;
+    }
+
+    #myModal-tree .table.table-open-cls tr:nth-child(even) td {
+        background: #fffbea;
+    }
+
+    #myModal-tree .table.table-open-cls tr td span {
+        font-weight: 600;
+    }
+
+    .gobackfromtree {
+        height: 20px !important;
+        width: 20px !important;
+    }
+
+    .viewdetails {
+        font-size: 19px;
+        position: relative;
+        left: 2px;
+        top: 4px;
+    }
+
+    ul#testtable {
+        overflow: auto;
+        height: 400px;
+    }
+
+    #tree_div td {
+        text-align: center;
+        vertical-align: top;
+        padding: 0;
+    }
+
+    #tree_div .node {
+        margin-bottom: -5px;
+        color: #428bca;
+    }
+
+    #tree_div .left {
+        border-right: 1px solid #464d5c;
+        border-top: none;
+    }
+
+    #tree_div .right {
+        border-left: 1px solid #464d5c;
+    }
+
+    #tree_div .line {
+        height: 13px;
+        width: 2px;
+    }
+
+    #tree_div .top {
+        border-top: 2px solid #6F6F6F;
+    }
+
+    #tree_div .username {
+        overflow: hidden;
+        width: auto;
+        color: #FFFFFF;
+        padding: 2px 6px;
+        border-radius: 2px;
+        display: inline-block;
+        background: #454552 !important;
+        cursor: pointer;
+    }
+
+    #tree_div .down {
+        background-color: #6F6F6F;
+        margin: 0px auto;
+    }
+
+    #tree_div .node {
+        font-size: 12px !important;
+        color: #428bca;
+    }
+
+    #tree_div .node {
+        display: inline-block;
+        width: 120px !important;
+        margin: 0px 6px -10px;
+        z-index: 10;
+        overflow: hidden !important;
+        word-break: break-all !important;
+    }
+
+
+    .tree_icon {
+        height: 50px !important;
+        width: 50px !important;
+        border-radius: 50% !important;
+        background-color: white;
+        border: 2px solid #454552 !important;
+    }
+
+    #tree_div .right.top {
+        border-left: 2px solid white;
+        border-top: 2px solid #6F6F6F;
+    }
+
+    #tree_div .right {
+        border: none;
+    }
+
+    .info-icon-tree {
+        width: 12px;
+        margin-right: 3px;
+    }
+
+    #memusername {
+        color: #fff !important;
+        font-weight: bold;
+    }
+
+    .modal-body label {
+        color: #fff !important;
+    }
+
+
+    .container {
+        text-align: center;
+        margin: 10px -.025%;
+        padding: 10px .5%;
+        float: left;
+        overflow: visible;
+        position: relative;
+    }
+    
+    .divhr {
+        border: 1px solid;
+        width: 49.2%;
+        margin-left: 24.5%;
+        /* margin-right: auto; */
+        margin-top: -10px;
+    }
+
+    .divhrline {
+        border: 1px solid;
+        width: 1px;
+        /*height: 25px;*/
+        height: 15px;
+        margin-left: 24.5%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .divhrlineleft {
+        border: 1px solid;
+        width: 1px;
+        /*height: 25px;*/
+        height: 15px;
+        margin-left: 24.5%;
+        margin-right: auto;
+        text-align: left;
+        float: left;
+    }
+
+    .divhrlineright {
+        border: 1px solid;
+        width: 1px;
+        /*height: 25px;*/
+        height: 15px;
+        margin-right: 26.3%;
+        margin-left: auto;
+        text-align: right;
+    }
+
+    .member {
+        position: inherit;
+        z-index: 1;
+        cursor: default;
+        /*border-bottom: solid 1px #BEBEBE;*/
+        font-size: 13px;
+        text-align: center;
+    }
+
+        .member .imgMem {
+            text-align: center !important;
+            margin-top: -18px;
+            margin-bottom: -9px;
+        }
+
+        .member:after {
+            display: none;
+            position: absolute;
+            left: 50%;
+            width: 1px;
+            height: 20px;
+            text-align: center;
+            content: " ";
+            bottom: 100%;
+            border: 1px solid black;
+        }
+
+        .member:hover {
+            z-index: 2;
+        }
+
+        .member .metaInfo .detail-row-col dt {
+            border: none !important;
+        }
+
+        /*.clsspanid:hover .metaInfo {
+        display: block;
+    }*/
+
+
+
+        .member .metaInfo img {
+            width: 40px;
+            height: 40px;
+            display: inline-block;
+        }
+
+        .member .metaInfo span {
+            display: inline-block;
+            padding: 3px;
+        }
+
+    .imgMem {
+        margin-top: 5px;
+        z-index: 999;
+        border-radius: 25px;
+        height: 50px;
+        width: 50px;
+        margin: 0 auto;
+    }
+
+    .SubmitButton {
+        padding: 4px 9px !important;
+    }
+
+    .tblBusiness {
+        width: 100% !important;
+        border: 1px solid #BEBEBE;
+    }
+
+        .tblBusiness td {
+            text-align: left;
+            font-size: 10px;
+        }
+
+    .clsTipTable td {
+        border: solid 1px #ddd;
+        text-align: left;
+    }
+
+        .clsTipTable td span {
+            width: 100%;
+        }
+
+    .clsTipTable {
+        width: 73%;
+        background: #fff;
+        padding: 5px 0px 5px 4px;
+    }
+
+    /** new css add **/
+
+    .table-left-alignment tbody tr td {
+        text-align: left;
+        padding: 10px 21px !important;
+    }
+
+    .go-down-leftwards .btn-primary {
+        color: #ffffff;
+        background-color: #32a3f2;
+        border-color: transparent;
+        display: block;
+        width: 50% !important;
+        margin: 0 auto 25px;
+    }
+
+    .paddin-left-0 {
+        padding-left: 0;
+    }
+
+    .paddin-right-0 {
+        padding-right: 0;
+    }
+
+    .margin-top-12 {
+        margin-top: 10px;
+    }
+
+    .table-left-alignment caption {
+        background: #0288d1;
+        color: #fff;
+        background: linear-gradient(45deg, #00AEFF 0%, #3369E6 100%) !important;
+        font-size: 15px;
+        letter-spacing: 1px;
+    }
+
+
+    .list-icon-items li p {
+        text-align: center;
+    }
+
+    .list-icon-items li {
+        float: left;
+        margin-right: 24px;
+    }
+
+        .list-icon-items li:last-child {
+            margin-right: 0;
+        }
+
+    .padding-15 {
+        padding: 15px;
+    }
+
+    .clsspanid {
+        text-transform: capitalize;
+        font-size: 13px;
+        /*cursor: pointer;*/
+        padding: 2px 19px;
+        background: #fff;
+        box-shadow: 0 6px 20px 0 rgb(230, 230, 230);
+        border-radius: 40px;
+    }
+
+    .go-down-leftwards .btn-primary.gradient-45deg-red-pink {
+        background: linear-gradient(45deg, #00AEFF 0%, #3369E6 100%) !important;
+        font-size: 15px;
+    }
+
+        .go-down-leftwards .btn-primary.gradient-45deg-red-pink:hover {
+            background: linear-gradient(45deg, #3369E6 0%, #00AEFF 100%) !important;
+        }
+
+    .clsspanid:hover, .clsspanid:focus, .clsspanid:active {
+        color: white;
+    }
+
+        .clsspanid:hover:before, .clsspanid:focus:before, .clsspanid:active:before {
+            -webkit-transform: scaleY(1);
+            transform: scaleY(1);
+        }
+
+    .clsspanid:before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #15b8f1;
+        -webkit-transform: scaleY(0);
+        transform: scaleY(0);
+        -webkit-transform-origin: 50%;
+        transform-origin: 50%;
+        -webkit-transition-property: transform;
+        transition-property: transform;
+        -webkit-transition-duration: 0.3s;
+        transition-duration: 0.3s;
+        -webkit-transition-timing-function: ease-out;
+        transition-timing-function: ease-out;
+        border-radius: 40px;
+    }
+
+    .clsspanid.greenuser:before {
+        background: #75b259;
+    }
+
+    .clsspanid.reduser:before {
+        background: #ed3d33;
+    }
+
+    .clsspanid.blackuser:before {
+        background: #000000;
+    }
+
+    /*.left-section {
+        position: fixed;
+        pointer-events: none;
+        top: 160;
+    }*/
+
+    /*.metaInfo{position:fixed}
+    .divInfo {
+        position: fixed;
+    }*/
+    /*.member .metaInfo .divInfo {
+    width:50%;
+    }*/
+
+    #mainContainer .container {
+        position: inherit;
+    }
+
+    .member-info {
+        width: 100px;
+        margin: auto;
+        height: 109px !important;
+    }
+
+        .member-info:hover .metaInfo {
+            display: block;
+        }
+
+
+    .modal-content {
+        width: 100% !important;
+        padding: 0;
+    }
+
+    #myModal-tree .table.table-open-cls tr td {
+        border-bottom: 1px solid #ededed;
+    }
+
+    #myModal-tree .table.table-open-cls tr:nth-child(odd) td {
+        background: #fff;
+    }
+
+    .panel {
+        background-color: #272d48;
+    }
+
+    #myModal-tree .table.table-open-cls tr:nth-child(even) td {
+        background: #fffbea;
+    }
+
+    #myModal-tree .table.table-open-cls tr td span {
+        font-weight: 600;
+    }
+
+    .gobackfromtree {
+        height: 20px !important;
+        width: 20px !important;
+    }
+
+    .viewdetails {
+        font-size: 19px;
+        position: relative;
+        left: 2px;
+        top: 4px;
+    }
+
+    .scroll-add-cls .scroll-pnl-cls {
+        width: 100% !important;
+    }
+
+    .scroll-add-cls {
+        overflow: scroll !important;
+    }
+
+    ul#testtable {
+        overflow: auto;
+        height: 400px;
+    }
+
+    #tree_div td {
+        text-align: center;
+        vertical-align: top;
+        padding: 0;
+    }
+
+    #tree_div .node {
+        margin-bottom: -5px;
+        color: #428bca;
+    }
+
+    #tree_div .left {
+        border-right: 1px solid #464d5c;
+        border-top: none;
+    }
+
+    #tree_div .right {
+        border-left: 1px solid #464d5c;
+    }
+
+    #tree_div .line {
+        height: 13px;
+        width: 1px;
+    }
+
+    #tree_div .top {
+        border-top: 1px solid #464d5c;
+    }
+
+    #tree_div .username {
+        overflow: hidden;
+        width: auto;
+        color: #FFFFFF;
+        background: #1a233a !important;
+        padding: 2px 9px;
+        border-radius: 2px;
+        display: inline-block;
+    }
+
+    #tree_div .down {
+        background-color: #464d5c;
+        margin: 0px auto;
+    }
+
+    #tree_div .node {
+        font-size: 12px !important;
+        color: #428bca;
+    }
+
+    #tree_div .node {
+        display: inline-block;
+        width: 120px !important;
+        margin: 0px 6px -10px;
+        z-index: 10;
+        overflow: hidden !important;
+        word-break: break-all !important;
+        position: relative;
+    }
+
+    .imgdowns {
+        position: absolute;
+        top: 15px;
+        right: 0;
+        height: 90px;
+        width: 28px;
+    }
+
+    .tree_icon {
+        height: 50px !important;
+        width: 50px !important;
+        border-radius: 50% !important;
+        background-color: white;
+        border: 2px solid #454552 !important;
+    }
+
+    #tree_div .right.top {
+        border-left: 1px solid #464d5c;
+        border-top: 1px solid #464d5c;
+    }
+
+    #tree_div .right {
+        border: none;
+    }
+
+    .info-icon-tree {
+        width: 12px;
+        margin-right: 3px;
+    }
+
+    .right-table-heading {
+        padding: 30px 15px;
+    }
+    button.close {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    color: #fff;
+    opacity: 1;
+}
+

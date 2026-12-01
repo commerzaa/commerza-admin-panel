@@ -1,0 +1,534 @@
+
+
+
+.text-primary {
+    color: #5a8bed !important;
+}
+
+.margin-top-30 {
+    margin-top: 30px;
+}
+
+.bg-rgba-primary {
+    background: rgba(90,141,238,.2) !important;
+}
+
+svg:not(:root) {
+    overflow: inherit !important;
+}
+
+.btn-blue {
+    border-color: #2C6DE9 !important;
+    background-color: #5A8DEE !important;
+    color: #FFF;
+    box-shadow: 0 2px 4px 0 rgba(90,141,238,.5);
+}
+
+    .btn-blue:hover {
+        box-shadow: 0 2px 14px 0 rgba(90,141,238,.5);
+    }
+
+.common-box1 {
+    box-shadow: -8px 12px 20px 0 rgba(11,26,51,.63) !important;
+    background-color: #272E48;
+    color: #8A99B5;
+    border-radius: .267rem;
+    display: flex;
+    flex-flow: column;
+}
+
+.common-box-header {
+    padding: 1rem;
+    color: #BDD1F8;
+}
+
+.new-card-content {
+    padding: 1.5rem;
+}
+
+.boder-bottom-new {
+    border-bottom: 1px solid #464D5C;
+}
+
+.border-top-new {
+    border-top: 1px solid #464D5C !important;
+}
+
+.border-left-new {
+    border-left: 1px solid #464D5C !important;
+}
+
+.border-right-new {
+    border-right: 1px solid #464D5C !important;
+}
+
+.color-light {
+    color: #BDD1F8;
+}
+
+.color-dark-light {
+    color: #8A99B5;
+}
+
+.margin-bottom-30 {
+    margin-bottom: 30px;
+}
+
+/******************Member Summary Start*********************/
+
+div#apexchartsypopacdk, div#apexchartszab0y1jd, div#apexchartsauae2o58 {
+    height: 50px !important;
+}
+
+.apexcharts-canvas {
+    height: 50px !important;
+}
+
+div#radial-warning-chart {
+    min-height: 50px !important;
+}
+
+div#radial-success-chart {
+    min-height: 50px !important;
+}
+
+div#radial-danger-chart {
+    min-height: 50px !important;
+}
+
+.Member-Summary-img img {
+    width: 20px;
+}
+
+.Member-Summary-img {
+    display: inline-block;
+}
+
+.apexcharts-tooltip {
+    border-radius: 5px;
+    box-shadow: 2px 2px 6px -4px #999;
+    cursor: default;
+    font-size: 14px;
+    left: 62px;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 20px;
+    overflow: hidden;
+    white-space: nowrap;
+    z-index: 12;
+    transition: 0.15s ease all;
+}
+
+    .apexcharts-tooltip.light {
+        background-color: #212744 !important;
+        border-color: #1A233A !important;
+    }
+
+span.apexcharts-tooltip-marker {
+    background-color: rgb(226, 236, 255);
+}
+
+.apexcharts-tooltip.light .apexcharts-tooltip-title {
+    background: none !important;
+}
+
+g.apexcharts-gridlines-horizontal {
+    pointer-events: none;
+    opacity: 0.1;
+    transition: 0.15s ease all;
+}
+
+.apexcharts-xaxis-texts-g text {
+    fill: white !important;
+}
+
+.apexcharts-yaxis text {
+    fill: #fff;
+}
+
+@media (max-width:767px) {
+    .user-analytics {
+        text-align: center;
+    }
+
+    .Website-Analytics h4.color-light {
+        font-size: 16px;
+    }
+}
+
+/***********Member Summary End**********************/
+
+/***********kyc Summary start**********************/
+
+/***********kyc Summary End**********************/
+
+/******Compnay detail start**********************/
+.company-logo-wrp {
+    cursor: pointer;
+    background: #5a8dee33 !important;
+    border-radius: 500px;
+    overflow: hidden;
+    box-shadow: 0 0 0px 5px #3761b133;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+}
+
+.compnay-profile-wrp .table th, .compnay-profile-wrp .table td {
+    border: 0;
+    padding: 0;
+    text-align: center;
+    font-weight:500;
+}
+
+.tooltip-inner {
+    background: #475F7B !important;
+}
+
+.bs-tooltip-top .arrow::before, .bs-tooltip-auto[x-placement^="top"] .arrow::before {
+    border-top-color: #475F7B !important;
+}
+
+.user-list-pic li {
+    border-color: #464D5C !important;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #464D5C;
+    transition: 0.5s;
+    position: relative;
+    top: 0;
+    padding: 1px;
+}
+
+    .user-list-pic li + li {
+        margin-left: -7px;
+    }
+
+    .user-list-pic li:hover {
+        position: relative;
+        z-index: 1;
+        top: 10px;
+    }
+
+/******Compnay detail End**********************/
+
+/******Wallet-summery Start**********************/
+.e-wallet-history {
+    display: none;
+}
+
+.chart-circle-data {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bg-rgba-success {
+    background: rgba(57,218,138,.2)!important;
+}
+
+.bg-rgba-warning {
+    background: rgba(253,172,65,.2)!important;
+}
+
+.bg-rgba-danger {
+    background: rgba(255,91,92,.2)!important;
+}
+
+.total-w-wallet-data {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+    display: block;
+}
+
+.common-box.Wallet-Summery-wrp {
+    display: flex;
+    flex-flow: inherit;
+}
+
+.waller-left-con {
+    flex: 12;
+}
+
+.waller-right-con {
+    flex: 8;
+}
+
+ul.list-wallet-data li:last-child a {
+    margin-right: 0;
+}
+
+.Wallet-Summary-bar .Wallet-sm-wrp-content {
+    width: 100%;
+    margin-bottom: 2rem;
+}
+
+.width-wrp {
+    margin-right: 15px;
+    position: relative;
+    top: 7px;
+}
+
+    .width-wrp [class*="bg-rgba-"] {
+        width: 30px;
+        height: 30px;
+        text-align: center;
+        line-height: 30px;
+        border-radius: 60px;
+    }
+
+.common-box.Wallet-Summery-wrp .row {
+    margin: 0;
+}
+
+.list-wallet-data {
+    list-style: none;
+    display: flex;
+    padding-left: 0;
+}
+
+.e-wallet-history-wrp {
+    width: 320px;
+}
+
+.list-wallet-data .swiper-slide1 {
+    color: #FFF;
+    background-color: #1e253a!important;
+    display: block;
+    padding: 7px 24px;
+    font-size: 15px;
+    border-radius: .267rem;
+    color: #828D99;
+    transition: 0.5s;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    cursor: pointer;
+}
+
+.swiper-slide1.active {
+    background: #5a8ced !important;
+    color: #fff;
+    box-shadow: 0 3px 6px 0 rgba(90, 141, 238, .5)!important;
+}
+
+.list-wallet-data .swiper-slide1:hover {
+    background: #5a8ced !important;
+    color: #fff;
+}
+
+.e-wallet-history-wrp {
+    overflow: hidden;
+}
+
+@media (max-width:767px) {
+    .common-box.Wallet-Summery-wrp {
+        flex-flow: column;
+    }
+
+    .e-wallet-history-wrp {
+        width: 100%;
+    }
+
+    .waller-left-con .common-box-header {
+        flex-flow: column;
+    }
+}
+
+/******Wallet-wallet start**********************/
+
+.e-wallet-requerst-icons {
+    width: 40px;
+    height: 40px;
+    border-radius: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/******Wallet-wallet  End**********************/
+
+/***********KYC Summary start**********************/
+
+.kyc-Summary {
+}
+
+svg#SvgjsSvg1408 {
+    height: 134px !important;
+}
+
+div#donut-chart6 {
+    min-height: 134px !important;
+}
+
+i.bullet-circle {
+    width: 8px;
+    height: 8px;
+    position: relative;
+    border-radius: 50px;
+    margin-right: 1rem;
+}
+
+.text-bold-600 {
+    font-weight: 600;
+}
+
+.bullet-danger {
+    background-color: #FF5B5C;
+}
+
+.bullet-warning {
+    background-color: #FDAC41;
+}
+
+g.apexcharts-datalabels-group text {
+    fill: #fff !important;
+}
+
+.bullet-aproved {
+    background: #39da8a;
+}
+
+/***********KYC Summary END**********************/
+
+/***********Login Summary Start**********************/
+
+/***********Login Summary End**********************/
+
+/***********Top Earners Summary Start**********************/
+.widget-earnings-scroll table {
+    margin-bottom: 0;
+}
+
+.common-box.top-earners td {
+    padding: 0.7rem 0;
+    padding-right: 0;
+    border: navajowhite;
+    vertical-align: middle;
+}
+
+.progress-bar {
+    border-radius: 30px;
+}
+
+.progress {
+    background-color: #464D5C !important;
+    height: .4rem !important;
+    overflow: inherit !important;
+}
+
+.progress-bar-info .progress-bar {
+    background-color: #00CFDD;
+}
+
+.progress-bar-success .progress-bar {
+    background-color: #39DA8A;
+}
+
+.progress-bar-danger .progress-bar {
+    background-color: #FF5B5C;
+}
+
+.progress-bar-primary .progress-bar {
+    background-color: #5A8DEE;
+}
+
+.badge {
+    display: inline-block;
+    padding: .34rem 1.11rem !important;
+    font-size: .8rem;
+    text-align: center;
+    vertical-align: baseline;
+    border-radius: .267rem;
+    -webkit-transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+    transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+}
+
+    .badge.badge-light-primary {
+        background-color: #E2ECFF;
+        color: #5A8DEE;
+    }
+
+    .badge.badge-light-danger {
+        background-color: #FFDEDE;
+        color: #FF5B5C;
+    }
+
+    .badge.badge-light-success {
+        background-color: #D2FFE8;
+        color: #39DA8A;
+    }
+
+    .badge.badge-light-danger {
+        background-color: #FFDEDE;
+        color: #FF5B5C !important;
+    }
+
+    .badge.badge-light-warning {
+        background-color: #FFEED9;
+        color: #FDAC41;
+    }
+
+    .badge.badge-light-info {
+        background-color: #CCF5F8;
+        color: #00CFDD;
+    }
+
+.top-earners .bx {
+    margin-right: 15px;
+    font-size: 2rem !important;
+}
+
+/***********End Earners Summary Start**********************/
+
+/***********sales report Summary Start**********************/
+
+input.btn-annually {
+    border: 1px solid #464D5C;
+    color: #8A99B5;
+    background: transparent;
+    border-radius: 0 .267rem .267rem 0;
+    padding: 0.2rem 2rem;
+    transition: 0.5s;
+    cursor: pointer;
+}
+
+    input.btn-annually:hover {
+        background: #5a8ced;
+        color: #fff;
+    }
+
+input.btn-monthly {
+    border-radius: .267rem 0 0 .267rem;
+    padding: 0.2rem 2rem;
+    transition: 0.5s;
+    background: #5a8ced;
+    color: #fff;
+    border-color: transparent;
+    cursor: pointer;
+}
+
+.apexcharts-xaxistooltip.apexcharts-xaxistooltip-bottom.light {
+    background-color: #212744 !important;
+    background-color: #212744 !important;
+    border-color: #1A233A !important;
+    color: #373d3f;
+    color: #A3AFBD !important;
+}
+
+.apexcharts-xaxistooltip-bottom:after {
+    border-bottom-color: #212744 !important;
+}
+
+.apexcharts-xaxistooltip-bottom:before {
+    border-bottom-color: #212744 !important;
+}
+
+@media (max-width:767px) {
+    .common-box.sale-reports-wrp .common-box-header {
+        flex-flow: column;
+    }
+}
+/***********End reports Summary Start**********************/

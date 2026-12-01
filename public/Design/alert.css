@@ -1,0 +1,197 @@
+/********start notification****************************/
+
+.alert-massage.error-message {
+    background: #d32f2f;
+}
+
+.alert-massage {
+    display: flex;
+    color: #fff;
+    justify-content: space-between;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    align-items: center;
+    max-width: 1140px;
+    bottom: 15px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    position: fixed;
+    z-index: 9;
+}
+
+.alert-left {
+    display: flex;
+    align-items: center;
+}
+.alert-massage svg {
+    width: 20px;
+    height: 20px;
+    fill: #fff;
+    position: relative;
+    top: -1px;
+}
+
+.alert-left span {
+    margin-left: 15px;
+}
+.alert-massage.warning-message {
+    background: #ffa000;
+}
+.alert-massage.information-message {
+    background: #1565C0;
+}
+.alert-massage.success-message {
+    background-color: #43a047;
+}
+
+/********end notification****************/
+
+/********alert****************/
+
+.alert-massage {
+    display: flex;
+    color: #fff;
+    justify-content: space-between;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    align-items: center;
+}
+
+    .alert-massage.error-message {
+        background: #d32f2f;
+    }
+
+    .alert-massage svg {
+        width: 20px;
+        height: 20px;
+        fill: #fff;
+        position: relative;
+        top: -1px;
+    }
+
+.alert-left {
+    display: flex;
+    align-items: inherit;
+}
+
+    .alert-left span {
+        margin-left: 15px;
+    }
+
+.alert-massage.warning-message {
+    background: #ffa000;
+}
+
+.alert-massage.information-message {
+    background: #1565C0;
+}
+
+.alert-massage.success-message {
+    background-color: #43a047;
+}
+
+.alert-box-massege {
+    position: fixed;
+    width: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    z-index: 999999;
+}.alert-shape {
+    display: flex;
+}
+
+.close-shape {
+    display: flex;
+}
+/**************End alert *************/
+/***********Start success popup***************/
+
+.loading {
+    display: inline-block;
+    border-width: 30px;
+    width: 0px;
+    border-radius: 50%;
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    margin-left: -30px;
+    -webkit-animation: spin 1s linear infinite;
+    -moz-animation: spin 1s linear infinite;
+    -o-animation: spin 1s linear infinite;
+    animation: spin 1s linear infinite;
+}
+.style-3 {
+    border-style: double;
+    border-color: #444 #fff #fff;
+}
+.progressAddCommon {
+    position: fixed;
+    top: 0;
+    left: 0;
+    vertical-align: middle;
+    height: 100%;
+    width: 100%;
+    z-index: 1001;
+    background-color: rgba(249, 242, 242, 0.5);
+}
+
+.alertPopupBody {
+    opacity: 1;
+    position: fixed;
+    background: #fff;
+    left: 58%;
+    top: 20%;
+    margin-left: -20%;
+    height: auto;
+    width: 25% !important;
+    z-index: 99999999999;
+    border: 1px solid #fff;
+    border-radius:5px;
+}
+.messagepopup-overlay {
+    display: block;
+    position: fixed;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+}
+.mb-container .mb-middle {
+    color: #116d00;
+    padding: 40px 0;
+    text-align: center;
+}
+ .mb-middle .mb-title {
+    width: 100%;
+    padding: 10px 0px 0px;
+    font-size: 34px;
+    font-weight: 400;
+}
+ .mb-footer button
+{
+   background: #e2e1e1;
+   color: #000;
+}
+
+.ConfirmPopupBody {
+    opacity: 1;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    background:#fff;
+    width: 25% !important;
+    z-index: 99999999999;
+    transform: translate(-50%,  -50%);
+     border: 1px solid #fff;
+    border-radius: 5px;
+}
+
+   
+   
+/*******End suc******************/

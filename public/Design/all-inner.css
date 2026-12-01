@@ -1,0 +1,498 @@
+/*************Start tree design csss***********/
+
+tr.trcontainer td.node-container:first-child .username:hover .tree-hover-dv.show-tree-detail {
+    display: block;
+    left: 100%;
+}
+tr.trcontainer td.node-container:last-child .username:hover .tree-hover-dv.show-tree-detail {
+    display: block;
+    right: 100%;
+    left: unset;
+}
+
+.binery-tree_wrp {
+    padding: 30px 0;
+}
+
+/**********Level Genelogy tree design csss***************/
+.team-hierarchy {
+    background: #272d48;
+    overflow: hidden;
+    min-height: 500px;
+    padding: 30px 0;
+}
+
+
+
+
+/************Level Genelogy eam-hierarchy*************************/
+
+
+
+/*************start auto matrix tree ************************/
+.auto_metrix_tree .table-responsive {
+    min-height: 400px;
+    background: #272d48;
+    padding: 30px 15px;
+}
+
+/*************End auto matrix tree ************************/
+
+
+/**************Start Credit Wallet*****************/
+div#DivForDDChequeNeft label {
+    color: #8A99B5;
+}
+
+/**************End Credit Wallet*****************/
+
+
+div#maintabledETAILS h5 {
+    color: #BDD1F8;
+}
+
+
+
+/*******Wallet Credit Limit pages****************/
+[class*="credite-limit_pop"] .showpopup2 {
+    box-shadow: -8px 12px 20px 0 rgba(11,26,51,.63) !important;
+    background-color: #ffffff;
+    color: #000000;
+    border-radius: .267rem;
+    width: 500px;
+    position: absolute;
+    bottom: 0;
+    top: 50%;
+    padding: 15px;
+    left: 50%;
+    transform: translate(-50% , -50%);
+    height: max-content;
+}
+
+.color1 {
+    color: #BDD1F8;
+}
+
+.showpopup2.pop-up {
+    width: 90%;
+}
+
+.divimage_box img {
+    max-width: 100%;
+}
+
+[class*="credite-limit_pop"] {
+    background-color: #000000b5;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999;
+}
+figure.profile-update img#ImgPrv {
+    width: 150px;
+}
+
+[class*="credite-limit_pop"] .closePopup {
+    position: absolute;
+    right: 15px;
+    top:3px;
+    font-size: 30px;
+}
+
+/***********************/
+
+
+/**************Start Daily-Growthwallet-Summary*/
+
+
+.credit-summary h5 {
+    color: #39DA8A !important;
+}
+
+[class*="-summary"] p {
+    margin-bottom: 0;
+}
+
+.debit-summary h5 {
+    color: #ff5b5c !important;
+}
+.balance-summary h5 {
+    color: #5A8DEE !important;
+}
+
+
+/**************End Daily-Growthwallet-Summary*/
+
+
+/******Start ***earning-statements*************/
+.Dl-binary_income {
+    text-align: center;
+}
+
+.Dl-binary_income p {
+    margin-bottom: 0;
+}
+
+.Dl-binary_income h5 {
+    color: #5A8DEE;
+    font-weight: 900;
+}
+
+/********End *earning-statements*************/
+
+
+/****************Start ****Promotional-SMS*/
+
+.totalcount-vl.row {
+    /* margin: 0; */
+}
+
+
+.total-green-cl span {
+    color: #BDD1F8;
+}
+.select_tmple-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.select_tmple-box aside {
+    margin-left: 15px;
+}
+
+
+
+/***********End *Promotional-SMS*******************/
+/**********Start SMS-History*************/
+
+.sms-hs {
+    text-align: center;
+}
+
+.common-box.sms-hs.send h5 {
+    color: #28a745;
+    font-weight: 600;
+}
+
+.common-box.sms-hs.faild h5 {
+    color: #ec4949;
+    font-weight: 600;
+}
+
+.common-box.sms-hs.total h5 {
+    color: #8eabe4;
+    font-weight: 600;
+}
+
+/*************End SMS-History***************/
+/*******Start SMS template****************/
+.add-templete-sms {
+    float: right;
+    position: absolute;
+    right: 15px;
+}
+
+.option-templete {
+    display: flex;
+    align-items: center;
+}
+
+.option-templete a {
+margin-left:15px;
+}
+/*******End SMS template****************/
+table#clone thead {
+    background: #272d48;
+}
+
+.active-show-email {
+    display: flex;
+    align-items: center;
+}
+
+.active-show-email input#txtactive {
+    width: auto;
+    margin-left: 15px;
+}
+
+
+a.EDIT.btn.btn-danger {
+    color: #fff;
+}
+
+
+
+a.ancDelete.bx.bx-trash , a.dlt.bx.bx-trash, .delete.bx.bx-trash{
+    font-size: 20px;
+    color: #FF5B5C;
+}
+a.ancEdit.bx.bxs-edit , a.edittdi.bx.bxs-edit, .edit.bx.bxs-edit{
+    font-size: 20px;
+    color:#39DA8A;
+}
+.clear {
+    clear: both;
+}
+
+.Records-vul * {
+    display: inline-flex;
+    margin-bottom: 0;
+    color: #8A99B5;
+}
+
+.Records-vul h5 {
+    color: #BDD1F8;
+}
+
+
+.cke_chrome {
+    width: 100% !important;
+}
+
+
+
+
+.img_upload-testimonials ,.for {
+    width: 200px;
+    margin-bottom: 1rem;
+    border: 1px solid #464d5c;
+    border-radius: 5px;
+}
+
+.img_upload-testimonials img , .for {
+    width: 100%;
+}
+.active-or-incative input {
+    position: relative;
+    top: 3px;
+    left: 5px;
+}
+
+
+.imagegrid img{
+    max-width: 100%;
+}
+.delete-gl {
+    background: #dc3545;
+    color: #fff;
+    font-size: 20px;
+    border-radius: 5px;
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    padding: 0px 5px;
+    cursor: pointer;
+}
+.inner-imagegrid {
+    border: 1px solid #464d5c;
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.Iframe-Manager p {
+    color: #BDD1F8;
+}
+
+.banner_list td.bankname img {
+    width: 100px;
+}
+.accordion a.accordion-section-title {
+    color: #BDD1F8;
+    display: block;
+}
+.accordion a.accordion-section-title button#btneditbox1 {
+    background: none;
+    border: 0;
+    font-size: 16px;
+}
+
+.faq-left h4 .bx {
+    color: #39DA8A;
+    font-size: 18px;
+}
+
+
+
+
+.modal-content {
+    /* background: #272d48 !important; */
+    padding: 0 !important !important;
+}
+
+.modal-header .close {
+    position: absolute;
+    right: 15px;
+    color: #f00;
+    opacity: 2;
+}
+
+.modal-header {
+    border-bottom: 1px solid #ffffff0f !important;
+    color: #fda839 !important;
+    background: #ffffff;
+    padding: 5px 15px;
+}
+.modal-body{
+    padding:5px 15px;
+}
+.display-flex{display:flex !important;}
+.btn{padding:6px 15px !important;}
+.btn + .btn{margin:0px 5px;}
+.form-part{
+        width: 100%;
+    padding: 0px 20px;
+}
+.cursor-pointer{cursor:pointer !important;}
+.idproof{height:380px; width:100%;}
+.margin-right-5px{margin-right:5px;}
+.memberheadline{
+    color: red;
+    font-weight: bold;
+    font-size: 30px;
+    text-align: center
+}
+.form-control select{
+    background:#272d48;
+    border:0;
+    width:94%;
+}
+.imagefile-input{
+    border:1px solid #464d5c !important;
+
+}
+.ticketimg{
+    display:flex;
+}
+.ticketimg img{
+    margin:0px 5px;
+}
+.wpx-20{width:20px;}
+.wpx-40{width:40px;}
+.wpx-60{width:60px;}
+.wpx-80{width:80px;}
+.wpx-100{width:100px;}
+.img-pop img{
+    width:100%;
+}
+
+#tooltip {
+    position: absolute;
+    z-index: 3000;
+    border: none !important;
+    background-color: #e66060 !important;
+    padding: 0px !important;
+    color: #fff !important;
+    border-radius: 3px; 
+    margin-top: 5px;
+}
+#Unattended {
+    background: #d9edf7;
+}
+.Unpaid td {
+        background-color: #c7f9e3 !important;
+        color: black;
+    }
+.remark-bg{
+    background:#d9f9eb;
+}
+.tamount{
+    background:rgba(253, 172, 65, 0.2);
+    color: #fff;
+    font-weight: 500;
+    padding: 10px 10px;
+    border-radius:5px;
+}
+.padding-left-0{padding-left:0px !important;}
+.closePopup h5{
+    color:red;
+}
+
+/*--------upload-image-css-----*/
+ .upload-image-container {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    display: inline-block;
+    width: 100%;
+}
+.upload-image-container .preview-img {
+    position: relative;
+    height: 85px;
+    width: 95px;
+    display: inline-block;
+    margin: 10px 5px;
+}
+.upload-image-container .preview-img img {
+    height: 85px;
+    width: 95px;
+    border: 1px solid #ddd;
+    padding: 3px;
+}
+.upload-image-container .preview-img .addmore {
+    background-color: rgba(255, 0, 0, 1);
+    border-radius: 50%;
+    color: #FFFFFF;
+    display: inline-block;
+    height: 20px;
+    width: 20px;
+    line-height: 12px;
+    font-weight: 500;
+    margin-top: 20px;
+    cursor: pointer;
+    vertical-align: middle;
+    position: absolute;
+    top: -26px;
+    right: -6px;
+    text-align: center;
+}
+a{cursor:pointer !important;}
+.upload-image-container .preview-img .addmore i {
+    font-size: 12px;
+}
+
+
+.upload-image-container {
+    background: #483e3b;
+    border: 0px solid #ddd;
+    display: inline-block;
+    width: 100%;
+    border-radius: 5px;
+    padding: 10px 10px;
+}
+.file-uploader {
+    display: block;
+}
+/*--------upload-image-css end-----*/
+.questionimg
+{
+    position: absolute;
+    right: 50px;
+    top: 127px;
+}
+.Unpaid td {
+    background-color: #c7f9e3 !important;
+    color: black !important;
+}
+
+.Unpaid td a {
+    color: black !important;
+}
+/*.remarkbg
+{
+    background: #483e3b;
+    color: #FF9800;
+    padding: 10px 30px;
+}*/
+.systyperadio {color:#333;}
+.modal .form-group label{color:#000;}
+.outgoing{
+    background:rgba(253, 171, 63, 0.2);
+}
+.incoming{
+    background:#656d88;
+}
+.reply tr td{
+    border-bottom:0px;
+}
