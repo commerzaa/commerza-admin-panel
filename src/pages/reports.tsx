@@ -67,6 +67,25 @@ function Unblock({ row, ctx }: { row: Row; ctx: Ctx }) {
   return <a role="button" className="updatestatus cursor-pointer text-primary" onClick={click}>{str(row, 'status')}</a>
 }
 
+/** Activate / deactivate an admin role (List_Admin_Role/UpdateStatus toggles it; live had this button commented out). */
+function RoleStatus({ row, ctx }: { row: Row; ctx: Ctx }) {
+  const [busy, setBusy] = useState(false)
+  const active = num(row, 'status') > 0
+  const click = async () => {
+    if (busy || !confirm(active ? 'Are you sure, You want to deactivate this role ?' : 'Are you sure, You want to activate this role ?')) return
+    setBusy(true)
+    try {
+      const [, what = '', state = ''] = String(await call('/List_Admin_Role/UpdateStatus', { strrid: str(row, 'EncRid') })).split('^')
+      if (what.trim() === 'Update') { showSuccess(`Role successfully ${state.trim() === 'Active' ? 'activated' : 'deactivated'}`); ctx.reload() } else showAlert('Error occurred. Please try later')
+    } catch (e) { showAlert(errorText(e)) } finally { setBusy(false) }
+  }
+  return (
+    <a role="button" className="cursor-pointer" title={active ? 'Deactivate Role' : 'Activate Role'} onClick={click}>
+      <i className={`bx ${active ? 'bxs-x-circle red-cl' : 'bxs-check-circle green-cl'}`} />
+    </a>
+  )
+}
+
 function Account({ row }: { row: Row }) {
   const [open, setOpen] = useState(false)
   const line = (label: string, f: string) => <div style={{ fontSize: 13, color: '#666666' }}><span className="Strong">{label}</span> <span>{str(row, f)}</span></div>
@@ -260,7 +279,7 @@ export const reports: Report[] = [
     columns: [counter('Sr No'), col('Role Name', 'roleName'), col('Description', 'description'), col('Employee ID', 'Emp_LoginID'), dateCol('CreatedOn', 'date', 'dd-MMM-yyyy hh:mm tt'),
       { head: 'UpdatedOn', cell: (r) => (isMinDate(r, 'Updatedate') ? 'NA' : date(r, 'Updatedate', 'dd-MMM-yyyy hh:mm tt')) },
       { head: 'Status', cell: (r) => (num(r, 'status') > 0 ? 'Active' : 'Deactive') },
-      { head: 'Action', cell: (r) => (has(r, 'EncRid') ? <Link title="Edit Role" to={`${P}add-Admin-Role?RollNumber=${encodeURIComponent(str(r, 'EncRid'))}`}><i className="bx bxs-edit" /></Link> : '') }],
+      { head: 'Action', cell: (r, c) => (has(r, 'EncRid') ? <><Link title="Edit Role" to={`${P}add-Admin-Role?RollNumber=${encodeURIComponent(str(r, 'EncRid'))}`}><i className="bx bxs-edit" /></Link> <RoleStatus key={str(r, 'rid')} row={r} ctx={c} /></> : '') }],
   },
   {
     title: 'Employee List', path: P + 'employee-list', empty: 'No Record Found.!!',

@@ -1,5 +1,6 @@
 // Views/AdminPanel/Dashboard/Index.cshtml. The view's chart script stops on an undefined variable ("dsaf") right after the three
-// radial charts, so in the C# source only those charts can render; the other chart containers stay empty here too.
+// radial charts, so in the C# source only those charts can render; the other chart containers stay empty here too,
+// except Sales Reports, which the theme script widgets.min.js draws (see OrderActivityChart).
 import ApexCharts from 'apexcharts'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -22,6 +23,29 @@ function Radial({ value, color }: { value: number; color: string }) {
     return () => chart.destroy()
   }, [value, color])
   return <div ref={el} />
+}
+
+// Sales Reports: the view only has the empty box; Dashboard-JS/widgets.min.js (theme demo script loaded by the view) draws
+// this chart with fixed numbers, exactly as below. The Monthly / Annually buttons have no handler there either.
+function OrderActivityChart() {
+  const el = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const e = '#5A8DEE'
+    const s = '#828D99'
+    const chart = new ApexCharts(el.current, {
+      chart: { height: 350, type: 'line', toolbar: { show: false } }, colors: [e], dataLabels: { enabled: false },
+      series: [{ data: [40, 60, 120, 100, 140, 80, 180, 180, 280, 190, 210, 190, 290, 290] }],
+      markers: { size: 5, hover: { size: 7, sizeOffset: 7 } },
+      xaxis: {
+        categories: [10.12, 10.12, 11.12, 11.12, 12.12, 12.12, 13.12, 13.12, 14.12, 14.12, 15.12, 15.12, 16.12, 16.12],
+        axisTicks: { show: false }, axisBorder: { show: false }, labels: { style: { colors: s }, offsetX: 3 },
+      },
+      yaxis: { min: 0, max: 300, tickAmount: 3, labels: { style: { color: s } } }, grid: { padding: { left: 15 } },
+    })
+    chart.render()
+    return () => chart.destroy()
+  }, [])
+  return <div id="order-activity-line-chart" ref={el} />
 }
 
 const Bar = ({ kind, pct }: { kind: string; pct: string }) => (
@@ -154,7 +178,7 @@ export function Dashboard() {
               <h5>Sales Reports</h5>
               <div className="btn-group" role="group"><input type="button" className="btn-monthly" value="Monthly" /><input type="button" className="btn-annually" value="Annually" /></div>
             </div>
-            <div className="new-card-content"><div id="order-activity-line-chart" /></div>
+            <div className="new-card-content"><OrderActivityChart /></div>
           </div>
         </div></div>
 

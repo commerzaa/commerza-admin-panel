@@ -522,17 +522,31 @@ export function NewEmployee() {
 
   const set = (k: keyof typeof EMP) => (ev: { target: { value: string } }) => { const v = k === 'mobile' ? digits(ev.target.value) : ev.target.value; setE((s) => ({ ...s, [k]: v })) }
   const generate = () => run(async () => { const pass = await call<string>('/New_Employee/GetRandomPassword'); setE((s) => ({ ...s, pass })) })
+  /** First problem in on-screen order, with the field to focus; null when the form is valid. */
+  const invalid = (): [string, string?] | null => {
+    const name = e.name.trim(), email = e.email.trim(), pass = e.pass.trim()
+    const ips = e.ip.split(',').map((s) => s.trim()).filter(Boolean)
+    const ipv4 = /^((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)$/
+    if (!picked.length) return ['Please Select at Least One Menu Role !']
+    if (dash.length && !dashPicked.length) return ['Please Select at Least One Dashboard Role !']
+    if (!name) return ['Please Enter Employee Name !', 'txtempname']
+    if (name.length < 3) return ['Employee Name must be at least 3 characters !', 'txtempname']
+    if (!/^[A-Za-z][A-Za-z .'-]*$/.test(name)) return ['Employee Name can contain only letters, spaces, dot, hyphen and apostrophe !', 'txtempname']
+    if (!email) return ['Please Enter Employee Email !', 'txtEmail']
+    if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(email)) return ['Please Enter Valid Email ID !', 'txtEmail']
+    if (!e.mobile) return ['Please Enter Employee Mobile No !', 'txtfirstMobile']
+    if (!/^[6-9]\d{9}$/.test(e.mobile)) return ['Please Enter Valid 10 Digit Mobile No !', 'txtfirstMobile']
+    if (ips.some((ip) => !ipv4.test(ip))) return [`Invalid Whitelist IP : ${ips.find((ip) => !ipv4.test(ip))}`, 'txtWhitelistip']
+    if (!pass && !update) return ['Please Enter Password !', 'txtPassword']
+    if (pass && pass.length < 6) return ['Password must be at least 6 characters !', 'txtPassword']
+    if (!always && !e.from) return ['Please Enter Login From Time !', 'txtfromtime']
+    if (!always && !e.to) return ['Please Enter Login To Time !', 'txttotime']
+    if (!always && e.from >= e.to) return ['Login To Time must be after From Time !', 'txttotime']
+    return null
+  }
   const submit = () => run(async () => {
-    if (!e.name.trim()) return showAlert('Please Enter Employee Name !')
-    if (!e.email.trim()) return showAlert('Please Enter Employee Email !')
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.email.trim())) return showAlert('Please Enter Valid Email ID !')
-    if (!e.mobile) return showAlert('Please Enter Employee Mobile No !')
-    if (e.mobile.length < 10) return showAlert('Please Enter Valid Mobile No')
-    if (!always && !e.from) return showAlert('Please Enter Login From Time')
-    if (!always && !e.to) return showAlert('Please Enter Login To Time !')
-    if (!picked.length) return showAlert('Please Select at Least One Menu Roles Role.')
-    if (!dashPicked.length) return showAlert('Please Select at Least One Dashboard Role.')
-    if (!e.pass.trim()) return showAlert('Please Enter Password !')
+    const bad = invalid()
+    if (bad) { if (bad[1]) document.getElementById(bad[1])?.focus(); return showAlert(bad[0]) }
     // Add sends role ids, Update sends role names (as the C# page did)
     const join = (all: Role[], ids: string[]) => all.filter((r) => ids.includes(r.id)).map((r) => (update ? r.name : r.id)).join('^')
     const res = await call<string>(`/New_Employee/${update ? 'UpdateEmployeeDetails' : 'AddEmployeeDetails'}`, {
@@ -563,13 +577,13 @@ export function NewEmployee() {
       <div className="clear" />
       <div className="row mt-3">
         <div className="col-md-6"><Field label="Employee Code"><input type="text" id="txtempcode" className="form-control" readOnly value={e.code} /></Field></div>
-        <div className="col-md-6"><Field label="Employee Name" req><input type="text" id="txtempname" className="form-control" value={e.name} onChange={set('name')} /></Field></div>
-        <div className="col-md-6"><Field label="Email ID" req><input type="text" id="txtEmail" className="form-control" value={e.email} onChange={set('email')} /></Field></div>
-        <div className="col-md-6"><Field label="Mobile No." req><input type="text" id="txtfirstMobile" className="form-control" value={e.mobile} onChange={set('mobile')} /></Field></div>
+        <div className="col-md-6"><Field label="Employee Name" req><input type="text" id="txtempname" className="form-control" maxLength={50} value={e.name} onChange={set('name')} /></Field></div>
+        <div className="col-md-6"><Field label="Email ID" req><input type="text" id="txtEmail" className="form-control" maxLength={100} value={e.email} onChange={set('email')} /></Field></div>
+        <div className="col-md-6"><Field label="Mobile No." req><input type="text" id="txtfirstMobile" className="form-control" inputMode="numeric" maxLength={10} value={e.mobile} onChange={set('mobile')} /></Field></div>
         <div className="col-md-6"><Field label="Whitelist IP"><input type="text" id="txtWhitelistip" className="form-control" title="You can enter multiple IP separated with comma" value={e.ip} onChange={set('ip')} /></Field></div>
-        <div className="col-md-6"><Field label="Password" req>
+        <div className="col-md-6"><Field label="Password" req={!update}>
           <div className="password-wrapper">
-            <input type={show ? 'text' : 'password'} id="txtPassword" className="form-control" autoComplete="new-password" value={e.pass} onChange={set('pass')} />
+            <input type={show ? 'text' : 'password'} id="txtPassword" className="form-control" autoComplete="new-password" maxLength={50} placeholder={update ? 'Leave blank to keep the current password' : undefined} value={e.pass} onChange={set('pass')} />
             <label className="checkbox-label"><input type="checkbox" aria-label="Show password" checked={show} onChange={() => setShow(!show)} /></label>
             &nbsp;<a id="generatepass" role="button" className="btnAddNew" onClick={generate}>Generate</a>
           </div>

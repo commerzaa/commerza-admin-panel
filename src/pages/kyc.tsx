@@ -28,6 +28,8 @@ function Doc({ row, title: rawTitle }: { row: Row; title: string }) {
   if (!d) return null
   const status = str(row, d.status)
   if (!d.images.some((i) => str(row, i))) return <>{status}</>
+  // The view links only these three; with an image and any other status it writes no cell.
+  if (!COLORS[status]) return null
   const open = async () => {
     try {
       const r = await call<string | null>(`/Member_KYC_List/${d.action}`, { Regno: str(row, 'REGNO') })
@@ -37,17 +39,21 @@ function Doc({ row, title: rawTitle }: { row: Row; title: string }) {
   }
   return (
     <>
-      <a role="button" className={COLORS[status] ?? ''} onClick={open}>{status || 'View'}</a>
+      <a role="button" className={COLORS[status]} onClick={open}>{status}</a>
       {images && (
-        <Modal title={d.title} size={d.images.length > 1 ? 'modal-lg' : 'modal-md'} onClose={() => setImages(null)}>
-          <div className="row">
-            {d.images.map((_, i) => (
-              <div key={i} className={d.images.length > 1 ? 'col-md-6' : 'col-md-12'}>
-                {d.images.length > 1 && <p className="text-dark">{i ? 'Back Image' : 'Front Image'}</p>}
-                <div className="bank-name-wrp img-pop">{imageUrl(images[i] ?? '') ? <img alt={d.title} style={{ maxWidth: '100%' }} src={imageUrl(images[i])} /> : <span className="text-dark">NA</span>}</div>
-              </div>
-            ))}
-          </div>
+        <Modal title={d.title} size={d.images.length > 1 ? 'modal-lg' : 'modal-md'} onClose={() => setImages(null)} locked>
+          {d.images.length > 1 ? (
+            <div className="row">
+              {d.images.map((_, i) => (
+                <div key={i} className="col-md-6">
+                  <p className="text-dark">{i ? 'Back Image' : 'Front Image'}</p>
+                  <div className="bank-name-wrp img-pop"><img alt="NA" src={imageUrl(images[i] ?? '') || undefined} /></div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="modal-body-row"><div className="bank-name-wrp img-pop"><img alt="NA" src={imageUrl(images[0] ?? '') || undefined} /></div></div>
+          )}
         </Modal>
       )}
     </>
