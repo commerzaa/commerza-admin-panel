@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { Link, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { call } from '../lib/api'
 import { PopupHost } from '../lib/popup'
-import { getSession, setSession, subscribe } from '../lib/session'
+import { getSession, setSession, subscribe, type MenuRow } from '../lib/session'
 import { useStylesheets } from '../lib/useStylesheets'
 import { groupMenu, isAllowed, toPath } from './menu'
 
@@ -31,6 +31,20 @@ export function AdminLayout() {
     if (active) setOpenMid(active.g.mid)
     setUser(false)
   }, [active, pathname])
+
+  useEffect(() => {
+    if (!session || session.menu.length > 0) return
+    let alive = true
+    call<{ Admin_User_Menu?: MenuRow[] }>('/Login/Menu', {}, 'GET').then(
+      (d) => {
+        if (alive && Array.isArray(d?.Admin_User_Menu) && d.Admin_User_Menu.length > 0) {
+          setSession({ ...session, menu: d.Admin_User_Menu })
+        }
+      },
+      () => { /* keep existing session if refresh fails */ },
+    )
+    return () => { alive = false }
+  }, [session])
 
   if (!session) return <Navigate to="/aminlogin" replace />
   if (!isAllowed(pathname, session.menu)) return <Navigate to="/AdminPanel/Dashboard" replace />
