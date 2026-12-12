@@ -11,6 +11,43 @@ import { showAlert, showSuccess } from '../lib/popup'
 
 const P = '/AdminPanel/'
 const CURRENCY = 'INR'
+const MEMBER_PORTAL_URL =
+  (import.meta.env.VITE_MEMBER_PORTAL_URL as string | undefined)?.replace(/\/+$/, '') ||
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    ? 'http://localhost:5174'
+    : 'https://partners.commerzaa.com')
+
+function MemberLoginLink({ loginId }: { loginId: string }) {
+  const [busy, setBusy] = useState(false)
+  if (!loginId) return null
+  const handleClick = async () => {
+    if (busy) return
+    const tab = window.open('about:blank', '_blank')
+    setBusy(true)
+    try {
+      const res = await call<{ token?: string }>('/All_Member_List/LoginAsMember', { loginId })
+      if (!res?.token) throw new Error('Unable to generate member login session.')
+      const url = `${MEMBER_PORTAL_URL}/member/login#impersonate=${encodeURIComponent(res.token)}`
+      if (tab) tab.location.href = url
+      else window.open(url, '_blank', 'noopener')
+    } catch (e) {
+      if (tab) tab.close()
+      showAlert(errorText(e))
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <a
+      role="button"
+      className="text-primary font-weight-bold"
+      title={`Login to Member Portal as ${loginId}`}
+      onClick={handleClick}
+    >
+      {busy ? `${loginId}...` : loginId}
+    </a>
+  )
+}
 const text = (name: string, label: string): Filter => ({ name, label })
 const pick = (name: string, options: L.Option[]): Filter => ({ name, options })
 const day = (name: string, label: string): Filter => ({ name, label, kind: 'date' })
@@ -142,7 +179,7 @@ export const reports: Report[] = [
     title: 'All Members List', path: P + 'All-Member-List', wrapper: 'All_Member_List', rowClass: 'white-space', main,
     filters: [pick('activationdate', L.dateType), ...dates, ...search(), text('downlinesearch', "Member's Downline"), pick('Side', L.memberSide),
       pick('ddlStatus', L.activationStatus), pick('ddlIDStatus', L.memberStatus)],
-    columns: [serial(), col('Userid', 'LoginId'),
+    columns: [serial(), { head: 'Userid', cell: (r) => <MemberLoginLink loginId={str(r, 'LoginId')} /> },
       { head: 'Username', tdClass: 'wpx-80', cell: (r) => (
         <>{str(r, 'Username')}<br />{memberIcons(r)}{' '}
           <a href={`/AdminPanel/MyDownlineList?plid=${encodeURIComponent(str(r, 'Username'))}`} target="_blank" rel="noopener"><i className="bx bx-sitemap" title="My down line" /></a></>
@@ -152,7 +189,7 @@ export const reports: Report[] = [
   },
   {
     title: 'Paid Member List', path: P + 'All-Member-List-Paid', wrapper: 'All_Member_List_paid', rowClass: 'white-space', main, filters: memberFilters, footer: totalInr,
-    columns: [serial(), col('Userid', 'LoginId'), col('Username', 'Username'), { head: 'Name', cell: (r) => <>{str(r, 'Membername')} {shield(r)}</> },
+    columns: [serial(), { head: 'Userid', cell: (r) => <MemberLoginLink loginId={str(r, 'LoginId')} /> }, col('Username', 'Username'), { head: 'Name', cell: (r) => <>{str(r, 'Membername')} {shield(r)}</> },
       dateCol('Join Date', 'Regdate', 'dd-MMM-yyyy HH:mm tt'), orNA('Activation Date', 'DOC'), packageCol(), amt('Total ', 'TOTALAMTBYID')],
   },
   {
@@ -172,7 +209,7 @@ export const reports: Report[] = [
   },
   {
     title: 'Gernation Member List', path: P + 'All-gernation-List', rowClass: 'white-space', main, filters: memberFilters, footer: totalInr,
-    columns: [serial(), col('Userid', 'LoginId'), col('Username', 'Username'), { head: 'Name', cell: (r) => <>{str(r, 'Membername')} {shield(r)}</> }, col('Parent Username', 'PARENTUSERNAME'),
+    columns: [serial(), { head: 'Userid', cell: (r) => <MemberLoginLink loginId={str(r, 'LoginId')} /> }, col('Username', 'Username'), { head: 'Name', cell: (r) => <>{str(r, 'Membername')} {shield(r)}</> }, col('Parent Username', 'PARENTUSERNAME'),
       dateCol('Join Date', 'Regdate', 'dd-MMM-yyyy HH:mm tt'), orNA('Activation Date', 'DOC'), packageCol(true), amt('CP Points ', 'KITPRICE')],
   },
   {
