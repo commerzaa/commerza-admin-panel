@@ -99,8 +99,8 @@ export function AdminLayout() {
       <div className="route-section">
         <div className={`menu-l${collapsed ? ' widh-collapse' : ''}`}>
           <div className="logo-wrp">
-            <Link to="/AdminPanel/Dashboard" className="big-logo"><img src="/Images/Admin-1.png" alt="Clusteroffer" /></Link>
-            <Link to="/AdminPanel/Dashboard" className="small"><img src="/Images/Admin-1.png" alt="" /></Link>
+            <Link to="/AdminPanel/Dashboard" className="big-logo"><img src="/commerzaa-logo.png" alt="Commerzaa" style={{ background: '#fff', padding: '4px 10px', borderRadius: 8, maxHeight: 40 }} /></Link>
+            <Link to="/AdminPanel/Dashboard" className="small"><img src="/favicon.jpg" alt="Commerzaa" style={{ borderRadius: 6 }} /></Link>
             <div id="toggle" role="button" aria-label="Toggle menu" onClick={() => setCollapsed(!collapsed)}>
               <i className="bx bx-disc" /><div className="one" /><div className="two" /><div className="three" />
             </div>

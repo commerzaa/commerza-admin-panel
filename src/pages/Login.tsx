@@ -68,7 +68,7 @@ export function Login() {
 
   return (
     <div className="login-page-wrp">
-      <div className="login-header-logo-wrp"><img src="/Images/Admin-1.png" alt="Clusteroffer" /></div>
+      <div className="login-header-logo-wrp"><img src="/commerzaa-logo.png" alt="Commerzaa" style={{ background: '#fff', padding: '6px 14px', borderRadius: 10, maxHeight: 54 }} /></div>
       <form onSubmit={submit}>
         <div className="inner-login-page" id="logindiv" style={{ display: 'block' }}>
           <h4 className="text-center">Welcome back,</h4>
