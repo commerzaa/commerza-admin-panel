@@ -1,5 +1,7 @@
 import { getSession, setSession } from './session'
 
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+
 export type Row = Record<string, unknown>
 export class ApiError extends Error {
   constructor(message: string, public status: number) { super(message) }
@@ -12,7 +14,7 @@ async function send(path: string, body: Row, method: 'GET' | 'POST') {
   if (method === 'POST') headers['Content-Type'] = 'application/json'
   let res: Response
   try {
-    res = await fetch(`/admin${path}`, { method, headers, body: method === 'POST' ? JSON.stringify(body) : undefined })
+    res = await fetch(`${API_BASE}/admin${path}`, { method, headers, body: method === 'POST' ? JSON.stringify(body) : undefined })
   } catch {
     throw new ApiError('Cannot reach the API server.', 0)
   }
