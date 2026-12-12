@@ -23,6 +23,7 @@ export function Login() {
   const tempurl = query.get('tempurl') || sessionStorage.getItem(TEMPURL) || fallbackTempurl
   const [vb, setVb] = useState<Row | null>(null)
   const [message, setMessage] = useState('')
+  const [loginIdInput, setLoginIdInput] = useState('')
   const [password, setPassword] = useState('')
   const [gaKey, setGaKey] = useState('')
   const [needsGa, setNeedsGa] = useState(false)
@@ -46,9 +47,15 @@ export function Login() {
     e.preventDefault()
     setBusy(true)
     setMessage('')
+    const resolvedLoginId = str(vb, 'loginID') || loginIdInput.trim()
+    if (!resolvedLoginId) {
+      setMessage('Enter Login ID')
+      setBusy(false)
+      return
+    }
     try {
       const d = await call<Row>('/aminlogin', {
-        loginID: str(vb, 'loginID'), password, TempUrl: tempurl, ...(needsGa ? { AuthenticationCode: gaKey, IsGoogleAuthenticated: '1' } : {}),
+        loginID: resolvedLoginId, password, TempUrl: tempurl || 'direct', ...(needsGa ? { AuthenticationCode: gaKey, IsGoogleAuthenticated: '1' } : {}),
       })
       if (typeof d.token === 'string') {
         setSession({ token: d.token, user: (d.Admin_User ?? {}) as Session['user'], menu: (d.Admin_User_Menu ?? []) as MenuRow[] })
@@ -72,6 +79,12 @@ export function Login() {
         <div className="inner-login-page" id="logindiv" style={{ display: 'block' }}>
           <h4 className="text-center">Welcome back,</h4>
           <p className="text-center">Please sign in to your account below.</p>
+          {!str(vb, 'loginID') && (
+            <div className="password-field mb-3">
+              <input id="loginID" type="text" placeholder="Enter Login ID*" required autoComplete="username" value={loginIdInput}
+                onChange={(e) => setLoginIdInput(e.target.value)} />
+            </div>
+          )}
           <div className="password-field" id="divpassword">
             <input id="password" type="password" placeholder="Enter Your Password*" required autoComplete="current-password" value={password}
               onChange={(e) => setPassword(e.target.value)} />
