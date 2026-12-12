@@ -15,9 +15,12 @@ export function Login() {
   const navigate = useNavigate()
   const [query] = useSearchParams()
   // Remembered so that logout / session expiry returns to the same employee's login page, as the legacy redirect did.
-  // VITE_LOCAL_TEMPURL (.env.local, dev server only) lets a bare /aminlogin work while developing.
-  const local = import.meta.env.DEV ? (import.meta.env.VITE_LOCAL_TEMPURL as string | undefined) : undefined
-  const tempurl = query.get('tempurl') || sessionStorage.getItem(TEMPURL) || local || ''
+  // VITE_DEFAULT_TEMPURL (or VITE_LOCAL_TEMPURL) lets a bare /aminlogin work without ?tempurl=... in dev and production.
+  const fallbackTempurl =
+    (import.meta.env.VITE_DEFAULT_TEMPURL as string | undefined) ||
+    (import.meta.env.VITE_LOCAL_TEMPURL as string | undefined) ||
+    ''
+  const tempurl = query.get('tempurl') || sessionStorage.getItem(TEMPURL) || fallbackTempurl
   const [vb, setVb] = useState<Row | null>(null)
   const [message, setMessage] = useState('')
   const [password, setPassword] = useState('')
