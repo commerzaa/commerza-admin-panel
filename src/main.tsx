@@ -7,6 +7,7 @@ import { AddAdminRole, ChangePassword, CreateTicket, ManageKits, NewEmployee, Vi
 import { kycReport } from './pages/kyc'
 import { BankWithdrawals, CreditPage, creditPages, DebitPage, debitPages, moneyReports } from './pages/money'
 import { Login } from './pages/Login'
+import { CashbackMemberDetail, CashbackMemberReport, CashbackTransferDetail, CashbackTransferReport } from './pages/CashbackReports'
 import { reports } from './pages/reports'
 import { TreePage, trees } from './pages/Trees'
 
@@ -19,6 +20,10 @@ createRoot(document.getElementById('root')!).render(
       <Route path="/aminlogin" element={<Login />} />
       <Route element={<AdminLayout />}>
         <Route path={P + 'Dashboard'} element={<Dashboard />} />
+        <Route path={P + 'Cashback-Transfer-Report'} element={<CashbackTransferReport />} />
+        <Route path={P + 'Cashback-Transfer-Detail/:id'} element={<CashbackTransferDetail />} />
+        <Route path={P + 'Cashback-Member-Report'} element={<CashbackMemberReport />} />
+        <Route path={P + 'Cashback-Member-Detail/:regno'} element={<CashbackMemberDetail />} />
         {[...reports, kycReport, ...moneyReports].map((r) => <Route key={r.path} path={r.path} element={<ReportPage key={r.path} report={r} />} />)}
         {trees.map((t) => <Route key={t.path} path={t.path} element={<TreePage key={t.path} cfg={t} />} />)}
         <Route path={P + 'Create-Ticket'} element={<CreateTicket />} />

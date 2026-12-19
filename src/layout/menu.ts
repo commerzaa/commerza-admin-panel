@@ -27,5 +27,7 @@ const clean = (p: string) => p.toLowerCase().split('?')[0].replace(/\/+$/, '')
 /** The layout sends the user to the Dashboard when a page is not in their menu. */
 export function isAllowed(pathname: string, rows: MenuRow[]) {
   const here = clean(pathname)
-  return here === '/adminpanel/dashboard' || rows.some((r) => [r.subhref, r.mainhref].some((h) => h && clean(toPath(h)) === here))
+  const cashbackReportRoute = /^\/adminpanel\/cashback-(transfer-report|member-report|transfer-detail\/\d+|member-detail\/\d+)$/.test(here)
+  return here === '/adminpanel/dashboard' || cashbackReportRoute
+    || rows.some((r) => [r.subhref, r.mainhref].some((h) => h && clean(toPath(h)) === here))
 }
