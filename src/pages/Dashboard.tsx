@@ -1,14 +1,13 @@
-// Views/AdminPanel/Dashboard/Index.cshtml. The view's chart script stops on an undefined variable ("dsaf") right after the three
-// radial charts, so in the C# source only those charts can render; the other chart containers stay empty here too,
-// except Sales Reports, which the theme script widgets.min.js draws (see OrderActivityChart).
+// Admin dashboard backed by DashboardController data and database-backed sales reports.
 import ApexCharts from 'apexcharts'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { errorText, loadPage, type Row } from '../lib/api'
-import { get, money, num, str } from '../lib/format'
+import { call, errorText, loadPage, type Row } from '../lib/api'
+import { get, money, num, str, truthy } from '../lib/format'
 
 const P = '/AdminPanel/'
 const list = (vb: Row, name: string) => (Array.isArray(get(vb, name)) ? get(vb, name) : []) as Row[]
+const inr = (value: number) => value.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
 function Radial({ value, color }: { value: number; color: string }) {
   const el = useRef<HTMLDivElement>(null)
@@ -25,26 +24,31 @@ function Radial({ value, color }: { value: number; color: string }) {
   return <div ref={el} />
 }
 
-// Sales Reports: the view only has the empty box; Dashboard-JS/widgets.min.js (theme demo script loaded by the view) draws
-// this chart with fixed numbers, exactly as below. The Monthly / Annually buttons have no handler there either.
-function OrderActivityChart() {
+function OrderActivityChart({ points }: { points: Row[] }) {
   const el = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const e = '#5A8DEE'
     const s = '#828D99'
     const chart = new ApexCharts(el.current, {
       chart: { height: 350, type: 'line', toolbar: { show: false } }, colors: [e], dataLabels: { enabled: false },
-      series: [{ data: [40, 60, 120, 100, 140, 80, 180, 180, 280, 190, 210, 190, 290, 290] }],
+      series: [{ name: 'Total Sales', data: points.map((point) => num(point, 'amount')) }],
       markers: { size: 5, hover: { size: 7, sizeOffset: 7 } },
       xaxis: {
-        categories: [10.12, 10.12, 11.12, 11.12, 12.12, 12.12, 13.12, 13.12, 14.12, 14.12, 15.12, 15.12, 16.12, 16.12],
+        categories: points.map((point) => str(point, 'label')),
         axisTicks: { show: false }, axisBorder: { show: false }, labels: { style: { colors: s }, offsetX: 3 },
       },
-      yaxis: { min: 0, max: 300, tickAmount: 3, labels: { style: { color: s } } }, grid: { padding: { left: 15 } },
+      yaxis: {
+        min: 0, tickAmount: 4, labels: {
+          style: { colors: s },
+          formatter: (value: number) => `₹${Number(value).toLocaleString('en-IN', { maximumFractionDigits: 0 })}`,
+        },
+      },
+      tooltip: { y: { formatter: (value: number) => `₹${inr(value)}` } },
+      grid: { padding: { left: 15 } },
     })
     chart.render()
     return () => chart.destroy()
-  }, [])
+  }, [points])
   return <div id="order-activity-line-chart" ref={el} />
 }
 
@@ -67,13 +71,13 @@ const WALLETS = [
 ] as const
 const EARNERS = [
   ['Direct Income', 'bx-pyramid', 'Direct_IncomeEarner', 'DIRECTINCOME'],
-  ['Binary Income', 'bx-sitemap', '', ''], // the view has no data block for this tab
+  ['Binary Income', 'bx-sitemap', 'Binary_IncomeEarner', 'BINARYINCOME'],
   ['ROI Income', 'bx-check-shield', 'Roi_IncomeEarner', 'ROI'],
   ['Level Income', 'bx-devices', 'Levle_IncomeEarner', 'LEVELINCOME'],
 ] as const
 const MEMBERS = [
-  ['user-analytics', 'paid', 'Paid', 'ActiveMember', 'All-Member-List-Paid', '#39DA8A'],
-  ['sessions-analytics', 'free', 'Free', 'InactiveMember', 'All-Member-List', '#FDAC41'],
+  ['user-analytics', 'paid', 'Paid Customer', 'ActiveMember', 'All-Member-List-Paid', '#39DA8A'],
+  ['sessions-analytics', 'free', 'Free Customer', 'InactiveMember', 'All-Member-List-free', '#FDAC41'],
   ['bounce-rate-analytics', 'free', 'Blocked', 'BlockMember', 'Blocked-Member-List', '#FF5B5C'],
 ] as const
 const LOGINS = [['Max Login', 'bx-up-arrow-circle text-primary', 'Max'], ['minimum login', 'bx-down-arrow-circle icon-light', 'Min']] as const
@@ -83,17 +87,43 @@ export function Dashboard() {
   const [error, setError] = useState('')
   const [wallet, setWallet] = useState(0)
   const [earner, setEarner] = useState(0)
+  const [cashbackSummary, setCashbackSummary] = useState<Row | null>(null)
+  const [cashbackTransfers, setCashbackTransfers] = useState<Row[]>([])
+  const [cashbackError, setCashbackError] = useState('')
+  const [salesPeriod, setSalesPeriod] = useState<'monthly' | 'annually'>('monthly')
+  const [salesTrend, setSalesTrend] = useState<Row[]>([])
+  const [salesTrendError, setSalesTrendError] = useState('')
   useEffect(() => {
     let alive = true
     document.title = 'Dashboard'
     loadPage(`${P}Dashboard`, {}).then((d) => { if (alive) setVb(d) }, (e) => { if (alive) setError(errorText(e)) })
+    call<Row>(`${P}Income-Wallet-Transfer-Summary`, {}, 'GET').then(
+      (d) => {
+        if (alive) {
+          setCashbackSummary((d.summary as Row) || null)
+          setCashbackTransfers(Array.isArray(d.recentTransfers) ? d.recentTransfers as Row[] : [])
+        }
+      },
+      (e) => { if (alive) setCashbackError(errorText(e)) },
+    )
     return () => { alive = false }
   }, [])
+  useEffect(() => {
+    let alive = true
+    setSalesTrendError('')
+    call<Row>(`${P}Dashboard-Sales-Trend?period=${salesPeriod}`, {}, 'GET').then(
+      (data) => { if (alive) setSalesTrend(Array.isArray(data.points) ? data.points as Row[] : []) },
+      (e) => { if (alive) setSalesTrendError(errorText(e)) },
+    )
+    return () => { alive = false }
+  }, [salesPeriod])
   if (!vb) return <section className="panel"><div className="panel-body"><p className={`p-3 ${error ? 'text-danger' : ''}`}>{error || 'Loading...'}</p></div></section>
 
   const ws = get(vb, 'Wallet_Summary') as Row | null
   const w = WALLETS[wallet]
   const e = EARNERS[earner]
+  const totalMembers = num(vb, 'TotalMember')
+  const memberPercent = (field: string) => totalMembers > 0 ? Math.min(100, num(vb, field) * 100 / totalMembers) : 0
   const kyc = (id: number, label: string, cls: string) => <Link to={`${P}Member-KYC-List?SearchAllStatus=${id}`}><span className={cls}>{label}</span></Link>
 
   return (
@@ -108,7 +138,7 @@ export function Dashboard() {
                   <div className={cls} key={field}>
                     <div className="Member-Summary-img"><img src={`/Images/${img}.svg`} alt="" /></div>
                     <span className="align-middle text-muted">{label}</span>
-                    <div className="d-flex"><Radial value={num(vb, field)} color={color} /><Link to={P + to}><h4 className="color-light mt-3 ml-2">{str(vb, field)}</h4></Link></div>
+                    <div className="d-flex"><Radial value={memberPercent(field)} color={color} /><Link to={P + to}><h4 className="color-light mt-3 ml-2">{str(vb, field)}</h4></Link></div>
                   </div>
                 ))}
               </div>
@@ -122,23 +152,70 @@ export function Dashboard() {
             <div className="d-flex common-box-header">
               {/* Images/logo.png returns 404 on the live site, so there is no logo file to carry over */}
               <div className="company-logo-wrp" />
-              <div className="ml-3"><h5 className="mb-0">Financial Summary</h5><small className="color-dark-light">Awesome App for Project Management</small></div>
+              <div className="ml-3"><h5 className="mb-0">Financial Summary</h5><small className="color-dark-light">Paid value of approved, non-cancelled package orders</small></div>
             </div>
             <div className="new-card-content mt-3 pt-2">
               <div className="table-responsive ps">
                 <table className="table table-borderless">
-                  <thead><tr className="text-center">{['Total Sales', 'Income Generated', 'On Hold', 'Process', 'Pending'].map((h) => <th key={h}>{h}</th>)}</tr></thead>
+                  <thead><tr className="text-center"><th>Total Sales</th></tr></thead>
                   <tbody><tr>
-                    <td><div className="badge badge-light-primary text-center mt-3">{str(vb, 'TotalSales')}</div></td>
-                    <td className="pl-0"><div className="badge badge-light-warning text-center mt-3">0</div></td>
-                    {[1, 2, 3].map((n) => <td key={n}><div className="text-center mt-3">0</div></td>)}
+                    <td><div className="badge badge-light-primary text-center mt-3">₹{inr(num(vb, 'TotalSales'))}</div></td>
                   </tr></tbody>
                 </table>
               </div>
-              <div className="process-bar mt-3">
-                <div className="d-flex justify-content-between"><span>Distributed Income %</span><span>Reserved Pool %</span></div>
-                <div className="progress progress-bar-primary progress-sm mb-3 mt-2"><div className="progress-bar progress-label" style={{ width: '0%' }} /></div>
+            </div>
+          </div>
+        </div></div>
+
+        <div className="row margin-bottom-30" id="divCashbackTransferSummary"><div className="col-md-12">
+          <div className="common-box1 p-3">
+            <div className="d-flex flex-wrap justify-content-between align-items-center">
+              <div>
+                <h5 className="mb-1">Partner Cashback Transfers</h5>
+                <small className="text-muted">Income Wallet transfers from the Partner Panel, reconciled by transaction reference</small>
               </div>
+              <div className="text-right">
+                <small className="d-block text-muted">Total amount sent</small>
+                <h4 className="mb-0">{cashbackSummary ? `₹${Number(cashbackSummary.amountSent || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : cashbackError ? 'Unavailable' : 'Loading...'}</h4>
+                <small className="d-block text-muted">{Number(cashbackSummary?.transferCount || 0).toLocaleString('en-IN')} completed transfer(s)</small>
+                {cashbackSummary && <>
+                  <small className={`d-block ${Number(cashbackSummary.missingRecipientCredit || 0) ? 'text-danger' : 'text-success'}`}>
+                    {Number(cashbackSummary.missingRecipientCredit || 0)} missing recipient credit(s)
+                  </small>
+                </>}
+                {cashbackError && <small className="d-block text-danger">{cashbackError}</small>}
+              </div>
+            </div>
+            {cashbackSummary && <div className="row mt-3">
+              {[
+                ['Recipient share', cashbackSummary.recipientAmount],
+                ['Referral share', cashbackSummary.referralAmount],
+                ['Generation share', cashbackSummary.generationAmount],
+                ['Admin retained', cashbackSummary.adminRetained],
+              ].map(([label, amount]) => (
+                <div className="col-6 col-md-3 mb-2" key={String(label)}>
+                  <small className="text-muted d-block">{String(label)}</small>
+                  <strong>₹{Number(amount || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
+                </div>
+              ))}
+            </div>
+            }
+            <div className="table-responsive mt-3">
+              <table className="table table-sm table-hover mb-0">
+                <thead><tr><th>Date</th><th>From</th><th>Recipient</th><th className="text-right">Amount sent</th><th>Credit check</th></tr></thead>
+                <tbody>
+                  {cashbackTransfers.map((row) => (
+                    <tr key={String(row.reference || row.id)}>
+                      <td>{str(row, 'date') ? new Date(str(row, 'date')).toLocaleDateString('en-IN') : '—'}</td>
+                      <td>{str(row, 'senderName') || str(row, 'senderLoginId')}<small className="d-block text-muted">{str(row, 'senderLoginId')}</small></td>
+                      <td>{str(row, 'recipientName') || str(row, 'recipientLoginId')}<small className="d-block text-muted">{str(row, 'recipientLoginId')}</small></td>
+                      <td className="text-right">₹{Number(row.amountSent || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                      <td><span className={truthy(row, 'missingRecipientCredit') ? 'text-danger font-weight-bold' : 'text-success'}>{truthy(row, 'missingRecipientCredit') ? 'Review required' : 'Recorded'}</span></td>
+                    </tr>
+                  ))}
+                  {!cashbackTransfers.length && <tr><td colSpan={5} className="text-center text-muted">{cashbackError || (cashbackSummary ? 'No income-wallet transfers recorded.' : 'Loading transfers…')}</td></tr>}
+                </tbody>
+              </table>
             </div>
           </div>
         </div></div>
@@ -176,9 +253,17 @@ export function Dashboard() {
           <div className="common-box1 sale-reports-wrp">
             <div className="common-box-header d-flex justify-content-between align-items-center">
               <h5>Sales Reports</h5>
-              <div className="btn-group" role="group"><input type="button" className="btn-monthly" value="Monthly" /><input type="button" className="btn-annually" value="Annually" /></div>
+              <div className="btn-group" role="group">
+                <input type="button" className="btn-monthly" value="Monthly" aria-pressed={salesPeriod === 'monthly'} onClick={() => setSalesPeriod('monthly')}
+                  style={salesPeriod === 'monthly' ? undefined : { background: 'transparent', color: '#8A99B5', borderColor: '#464D5C' }} />
+                <input type="button" className="btn-annually" value="Annually" aria-pressed={salesPeriod === 'annually'} onClick={() => setSalesPeriod('annually')}
+                  style={salesPeriod === 'annually' ? { background: '#5a8ced', color: '#fff', borderColor: 'transparent' } : undefined} />
+              </div>
             </div>
-            <div className="new-card-content"><OrderActivityChart /></div>
+            <div className="new-card-content">
+              {salesTrendError && <p className="text-danger mb-2">{salesTrendError}</p>}
+              <OrderActivityChart points={salesTrend} />
+            </div>
           </div>
         </div></div>
 
@@ -220,15 +305,15 @@ export function Dashboard() {
           <div className="new-card-content pt-0">
             <h5 className="mb-1 color-light">Income Amount</h5>
             <ul className="Income-Amount-list d-flex justify-content-between flex-column pl-0 mb-0">
-              <Line bullet="warning" label={<span>Direct </span>} value={str(vb, 'DirectIncome')} pct={str(vb, 'DirectIncomePer')} />
-              <Line bullet="aproved" label={<span>Binary </span>} value={str(vb, 'BinaryIncome')} pct={str(vb, 'BinaryIncomePer')} />
-              <Line bullet="aproved" label={<span>ROI </span>} value={str(vb, 'ROI')} pct={str(vb, 'ROIPer')} />
-              <Line bullet="danger" label={<span>Level </span>} value={str(vb, 'LevelIncome')} pct={str(vb, 'LevelIncomePer')} last />
+              <Line bullet="warning" label={<span>Direct </span>} value={`₹${inr(num(vb, 'DirectIncome'))}`} pct={str(vb, 'DirectIncomePer')} />
+              <Line bullet="aproved" label={<span>Binary </span>} value={`₹${inr(num(vb, 'BinaryIncome'))}`} pct={str(vb, 'BinaryIncomePer')} />
+              <Line bullet="aproved" label={<span>ROI </span>} value={`₹${inr(num(vb, 'ROI'))}`} pct={str(vb, 'ROIPer')} />
+              <Line bullet="danger" label={<span>Level </span>} value={`₹${inr(num(vb, 'LevelIncome'))}`} pct={str(vb, 'LevelIncomePer')} last />
             </ul>
           </div>
         </div>
         <div className="common-box1 login-Summary margin-bottom-30" id="divLoginSummary">
-          <div className="d-flex flex-column common-box-header"><h5>Login Summary</h5><small className="color-dark-light">Calculated in last 7 days</small></div>
+          <div className="d-flex flex-column common-box-header"><h5>Login Summary</h5><small className="color-dark-light">All recorded login history</small></div>
           <div className="new-card-content pt-0">
             {LOGINS.map(([label, icon, k]) => (
               <div className="d-flex justify-content-between mb-3" key={k}>
