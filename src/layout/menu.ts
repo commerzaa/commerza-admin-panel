@@ -5,6 +5,9 @@ export type MenuGroup = { mid: number; category: string | null; title: string; i
 /** "~/AdminPanel/X" -> "/AdminPanel/X" */
 export const toPath = (href: string | null | undefined) => `/${(href ?? '').trim().replace(/^~?\/*/, '')}`
 
+/** Pages kept out of the sidebar and menu search. They still open by link (the Dashboard KYC Summary uses this one). */
+const HIDDEN = ['/adminpanel/member-kyc-list']
+
 /** Same walk as _AdminPanelLayout.cshtml: a group per change of mid, a header per change of MCID. */
 export function groupMenu(rows: MenuRow[]): MenuGroup[] {
   const out: MenuGroup[] = []
@@ -15,7 +18,7 @@ export function groupMenu(rows: MenuRow[]): MenuGroup[] {
     mid = r.mid
     out.push({
       mid: r.mid, title: r.MAINACTUALTITLE, icon: r.aiClass ?? '', category: r.MCID !== cid ? r.CATGORYNAME : null,
-      items: rows.filter((m) => m.mid === r.mid && m.sid > 0),
+      items: rows.filter((m) => m.mid === r.mid && m.sid > 0 && !HIDDEN.includes(clean(toPath(m.subhref)))),
     })
     cid = r.MCID
   }
