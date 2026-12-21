@@ -10,6 +10,7 @@ export default defineConfig(({ mode }) => {
   const proxy = {
     '^/admin/': { target, changeOrigin: true },
     '^/KYC_Images/': { target, changeOrigin: true, rewrite: (p: string) => '/uploads' + p },
+    '^/uploads/': { target, changeOrigin: true },
   }
 
   return {
