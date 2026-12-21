@@ -48,6 +48,85 @@ function MemberLoginLink({ loginId }: { loginId: string }) {
     </a>
   )
 }
+
+type MemberDetail = { Password?: string }
+
+function MemberPassword({ row }: { row: Row }) {
+  const [open, setOpen] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [visible, setVisible] = useState(false)
+  const [password, setPassword] = useState('')
+  const [newPassword, setNewPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const regno = str(row, 'Regno')
+  const username = str(row, 'Username')
+
+  const load = async () => {
+    if (loading) return
+    setLoading(true)
+    try {
+      const detail = await call<MemberDetail>('/All_Member_List/GetMemberDetail', { regno })
+      setPassword(String(detail?.Password ?? ''))
+      setOpen(true)
+    } catch (e) {
+      showAlert(errorText(e))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const close = () => {
+    setOpen(false)
+    setVisible(false)
+    setPassword('')
+    setNewPassword('')
+    setConfirmPassword('')
+  }
+
+  const save = async () => {
+    if (!newPassword) return showAlert('New password cannot be blank.')
+    if (newPassword !== confirmPassword) return showAlert('New password and confirmation do not match.')
+    if (!confirm(`Change the login password for ${username}?`)) return
+    setSaving(true)
+    try {
+      const result = String(await call('/Change_Password_by_Admin/ChangePassword', {
+        getRegNo: regno,
+        getselectedval: '1',
+        newpass: newPassword,
+        username,
+      }))
+      if (result.toLowerCase() !== 'ok') throw new Error(result || 'Password could not be changed.')
+      setPassword(newPassword)
+      setNewPassword('')
+      setConfirmPassword('')
+      showSuccess('Member login password changed successfully.')
+    } catch (e) {
+      showAlert(errorText(e))
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  if (!open) {
+    return <button type="button" className="btn btn-sm btn-outline-primary" disabled={loading} onClick={load}>{loading ? 'Loading...' : 'View / Change'}</button>
+  }
+
+  return (
+    <div style={{ minWidth: 230, whiteSpace: 'normal' }}>
+      <div className="input-group input-group-sm mb-2">
+        <input className="form-control" type={visible ? 'text' : 'password'} value={password} readOnly aria-label="Current member password" />
+        <button type="button" className="btn btn-outline-secondary" onClick={() => setVisible(!visible)}>{visible ? 'Hide' : 'Show'}</button>
+      </div>
+      <input className="form-control form-control-sm mb-2" type="password" autoComplete="new-password" placeholder="New password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
+      <input className="form-control form-control-sm mb-2" type="password" autoComplete="new-password" placeholder="Confirm new password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
+      <div className="d-flex gap-1">
+        <button type="button" className="btn btn-sm btn-primary" disabled={saving} onClick={save}>{saving ? 'Saving...' : 'Change'}</button>
+        <button type="button" className="btn btn-sm btn-light" disabled={saving} onClick={close}>Close</button>
+      </div>
+    </div>
+  )
+}
 const text = (name: string, label: string): Filter => ({ name, label })
 const pick = (name: string, options: L.Option[]): Filter => ({ name, options })
 const day = (name: string, label: string): Filter => ({ name, label, kind: 'date' })
@@ -185,7 +264,8 @@ export const reports: Report[] = [
           <a href={`/AdminPanel/MyDownlineList?plid=${encodeURIComponent(str(r, 'Username'))}`} target="_blank" rel="noopener"><i className="bx bx-sitemap" title="My down line" /></a></>
       ) },
       col('Name', 'Membername', { tdClass: 'memstatus' }), col('Sponsor', 'sponsername'), col('Parent', 'PARENTID'), col('Mobile No', 'mobile', { tdClass: 'white-space' }),
-      col('Join Date', 'Regdate', { tdClass: 'white-space' }), { head: 'Activation Date', cell: (r) => (str(r, 'DOC') === '01 Jan 1900' ? 'N/A' : str(r, 'DOC')) }],
+      col('Join Date', 'Regdate', { tdClass: 'white-space' }), { head: 'Activation Date', cell: (r) => (str(r, 'DOC') === '01 Jan 1900' ? 'N/A' : str(r, 'DOC')) },
+      { head: 'Password', cell: (r) => <MemberPassword row={r} /> }],
   },
   {
     title: 'Paid Member List', path: P + 'All-Member-List-Paid', wrapper: 'All_Member_List_paid', rowClass: 'white-space', main, filters: memberFilters, footer: totalInr,
