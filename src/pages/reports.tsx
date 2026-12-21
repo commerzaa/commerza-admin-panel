@@ -1,6 +1,7 @@
 // One entry per list view of MLM_Adminpanel/Common/Views/AdminPanel. Columns, filters and texts follow the .cshtml files.
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { Modal } from '../components/Modal'
 import { PackageLink } from '../components/PackagePopup'
 import { Remark } from '../components/Remark'
 import { amt, col, has, type Column, type Ctx, type Filter, type Report } from '../components/ReportPage'
@@ -49,27 +50,91 @@ function MemberLoginLink({ loginId }: { loginId: string }) {
   )
 }
 
-type MemberDetail = { Password?: string }
+type PartnerPassword = { plid: number; pmid: number; loginId: string; businessType: string; password: string }
+type MemberDetail = { regno: number; loginId: string; memberPassword: string; partners: PartnerPassword[] }
+
+function PasswordEditor({ label, account, password, onSave }: {
+  label: string
+  account: string
+  password: string
+  onSave: (password: string) => Promise<void>
+}) {
+  const [visible, setVisible] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [newPassword, setNewPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const save = async () => {
+    if (!newPassword) return showAlert('New password cannot be blank.')
+    if (newPassword.length < 6) return showAlert('Password must contain at least 6 characters.')
+    if (newPassword !== confirmPassword) return showAlert('New password and confirmation do not match.')
+    if (!confirm(`Change the ${label.toLowerCase()} password for ${account}?`)) return
+    setSaving(true)
+    try {
+      await onSave(newPassword)
+      setNewPassword('')
+      setConfirmPassword('')
+      showSuccess(`${label} password changed successfully.`)
+    } catch (e) {
+      showAlert(errorText(e))
+    } finally {
+      setSaving(false)
+    }
+  }
+  return (
+    <div className="card border-0 shadow-sm mb-3" style={{ background: '#f8fafc' }}>
+      <div className="card-body p-3 p-md-4">
+        <div className="d-flex align-items-center justify-content-between mb-3">
+          <div>
+            <div className="fw-bold text-dark">{label} login</div>
+            <div className="small text-muted">{account}</div>
+          </div>
+          <span className="badge badge-light-primary px-3 py-2">{label}</span>
+        </div>
+        <label className="small fw-bold text-muted mb-1">Current password</label>
+        <div className="input-group mb-3">
+          <input className="form-control" type={visible ? 'text' : 'password'} value={password} readOnly aria-label={`${label} password`} />
+          <button type="button" className="btn btn-outline-primary" onClick={() => setVisible(!visible)}>
+            <i className={`bx ${visible ? 'bx-hide' : 'bx-show'} mr-1`} /> {visible ? 'Hide' : 'Show'}
+          </button>
+        </div>
+        <div className="border-top pt-3">
+          <div className="small fw-bold text-dark mb-2">Set a new password</div>
+          <div className="row">
+            <div className="col-md-6 mb-2 mb-md-0">
+              <input className="form-control" type="password" autoComplete="new-password" placeholder="New password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
+            </div>
+            <div className="col-md-6">
+              <input className="form-control" type="password" autoComplete="new-password" placeholder="Confirm new password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
+            </div>
+          </div>
+          <div className="d-flex align-items-center justify-content-between mt-3">
+            <span className="small text-muted">Use at least 6 characters.</span>
+            <button type="button" className="btn btn-primary" disabled={saving} onClick={save}>
+              {saving ? 'Updating...' : 'Update password'}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 function MemberPassword({ row }: { row: Row }) {
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
-  const [saving, setSaving] = useState(false)
-  const [visible, setVisible] = useState(false)
-  const [password, setPassword] = useState('')
-  const [newPassword, setNewPassword] = useState('')
-  const [confirmPassword, setConfirmPassword] = useState('')
+  const [detail, setDetail] = useState<MemberDetail | null>(null)
   const regno = str(row, 'Regno')
   const username = str(row, 'Username')
 
   const load = async () => {
     if (loading) return
+    setOpen(true)
     setLoading(true)
     try {
       const detail = await call<MemberDetail>('/All_Member_List/GetMemberDetail', { regno })
-      setPassword(String(detail?.Password ?? ''))
-      setOpen(true)
+      setDetail(detail)
     } catch (e) {
+      setOpen(false)
       showAlert(errorText(e))
     } finally {
       setLoading(false)
@@ -78,18 +143,10 @@ function MemberPassword({ row }: { row: Row }) {
 
   const close = () => {
     setOpen(false)
-    setVisible(false)
-    setPassword('')
-    setNewPassword('')
-    setConfirmPassword('')
+    setDetail(null)
   }
 
-  const save = async () => {
-    if (!newPassword) return showAlert('New password cannot be blank.')
-    if (newPassword !== confirmPassword) return showAlert('New password and confirmation do not match.')
-    if (!confirm(`Change the login password for ${username}?`)) return
-    setSaving(true)
-    try {
+  const saveMember = async (newPassword: string) => {
       const result = String(await call('/Change_Password_by_Admin/ChangePassword', {
         getRegNo: regno,
         getselectedval: '1',
@@ -97,34 +154,45 @@ function MemberPassword({ row }: { row: Row }) {
         username,
       }))
       if (result.toLowerCase() !== 'ok') throw new Error(result || 'Password could not be changed.')
-      setPassword(newPassword)
-      setNewPassword('')
-      setConfirmPassword('')
-      showSuccess('Member login password changed successfully.')
-    } catch (e) {
-      showAlert(errorText(e))
-    } finally {
-      setSaving(false)
-    }
+      setDetail((current) => current ? { ...current, memberPassword: newPassword } : current)
   }
 
-  if (!open) {
-    return <button type="button" className="btn btn-sm btn-outline-primary" disabled={loading} onClick={load}>{loading ? 'Loading...' : 'View / Change'}</button>
+  const savePartner = async (partner: PartnerPassword, newPassword: string) => {
+    const result = await call<{ status?: string; message?: string }>('/All_Member_List/ChangePartnerPassword', {
+      regno,
+      plid: partner.plid,
+      newPassword,
+    })
+    if (String(result?.status) !== 'true') throw new Error(result?.message || 'Partner password could not be changed.')
+    setDetail((current) => current ? {
+      ...current,
+      partners: current.partners.map((item) => item.plid === partner.plid ? { ...item, password: newPassword } : item),
+    } : current)
   }
 
   return (
-    <div style={{ minWidth: 230, whiteSpace: 'normal' }}>
-      <div className="input-group input-group-sm mb-2">
-        <input className="form-control" type={visible ? 'text' : 'password'} value={password} readOnly aria-label="Current member password" />
-        <button type="button" className="btn btn-outline-secondary" onClick={() => setVisible(!visible)}>{visible ? 'Hide' : 'Show'}</button>
-      </div>
-      <input className="form-control form-control-sm mb-2" type="password" autoComplete="new-password" placeholder="New password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
-      <input className="form-control form-control-sm mb-2" type="password" autoComplete="new-password" placeholder="Confirm new password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
-      <div className="d-flex gap-1">
-        <button type="button" className="btn btn-sm btn-primary" disabled={saving} onClick={save}>{saving ? 'Saving...' : 'Change'}</button>
-        <button type="button" className="btn btn-sm btn-light" disabled={saving} onClick={close}>Close</button>
-      </div>
-    </div>
+    <>
+      <button type="button" className="btn btn-sm btn-outline-primary" disabled={loading} onClick={load}>
+        <i className="bx bx-key mr-1" /> Manage Passwords
+      </button>
+      {open && (
+        <Modal title={<>Manage passwords <span className="text-muted font-weight-normal">— {username}</span></>} size="modal-lg" onClose={close} locked={loading}>
+          {loading && <div className="text-center py-5"><div className="spinner-border text-primary" role="status" /><div className="text-muted mt-2">Loading accounts...</div></div>}
+          {!loading && detail && (
+            <>
+              <div className="alert alert-info mb-3">
+                <i className="bx bx-info-circle mr-1" /> View or update the member login and each linked partner-shop login separately.
+              </div>
+              <PasswordEditor label="Member" account={detail.loginId || username} password={detail.memberPassword} onSave={saveMember} />
+              {detail.partners.map((partner) => (
+                <PasswordEditor key={partner.plid} label={partner.businessType || 'Partner'} account={partner.loginId || `Partner #${partner.pmid}`} password={partner.password} onSave={(password) => savePartner(partner, password)} />
+              ))}
+              {!detail.partners.length && <div className="alert alert-light border mb-0"><i className="bx bx-store mr-1" /> No linked partner account.</div>}
+            </>
+          )}
+        </Modal>
+      )}
+    </>
   )
 }
 const text = (name: string, label: string): Filter => ({ name, label })
