@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { Link, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { call } from '../lib/api'
+import { useLiveStatus } from '../lib/live'
 import { PopupHost } from '../lib/popup'
 import { getSession, setSession, subscribe, type MenuRow } from '../lib/session'
 import { useStylesheets } from '../lib/useStylesheets'
@@ -9,10 +10,16 @@ import { groupMenu, isAllowed, toPath } from './menu'
 
 const CSS = ['/Design/bootstrap.css', '/Design/boxicons.min.css', '/Design/outer.css', '/Design/all-inner.css', '/Design/alert.css',
   '/Design/dashboard.css', '/Content/jquery.datetimepicker.css']
+const LIVE_COLOR = { off: '#adb5bd', connecting: '#FDAC41', live: '#39DA8A', offline: '#FF5B5C' } as const
+const LIVE_TITLE = {
+  off: 'Live updates are off', connecting: 'Connecting for live updates...',
+  live: 'Live: lists update by themselves when data changes', offline: 'Live updates disconnected, reconnecting...',
+} as const
 const lastPart = (p: string) => p.split('?')[0].split('/').pop()!.toLowerCase()
 
 export function AdminLayout() {
   const session = useSyncExternalStore(subscribe, getSession)
+  const live = useLiveStatus()
   const ready = useStylesheets(CSS)
   const { pathname } = useLocation()
   const navigate = useNavigate()
@@ -67,6 +74,11 @@ export function AdminLayout() {
           <div className="iner-left-header" />
           <div className="iner-right-header">
             <ul className="right-side-top-nav">
+              <li title={LIVE_TITLE[live]}>
+                <span className="nav-link" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, color: '#6c757d' }}>
+                  <span aria-hidden style={{ width: 8, height: 8, borderRadius: '50%', background: LIVE_COLOR[live] }} />{live === 'live' ? 'Live' : live === 'off' ? '' : 'Offline'}
+                </span>
+              </li>
               <li><a role="button" aria-label="Full screen" onClick={() => document.documentElement.requestFullscreen?.()}><i className="ficon bx bx-fullscreen" /></a></li>
               <li><a role="button" aria-label="Search" className="nav-link-search" onClick={() => setSearch(true)}><i className="ficon bx bx-search" /></a></li>
               <li>

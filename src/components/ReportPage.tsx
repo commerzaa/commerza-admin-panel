@@ -4,6 +4,7 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { errorText, exportExcel, loadPage, type Row } from '../lib/api'
 import { get, num, str } from '../lib/format'
 import { paging, type Option } from '../lib/lists'
+import { useLive, type Area } from '../lib/live'
 import { showAlert } from '../lib/popup'
 import { DateBox } from './DateBox'
 import { Pager } from './Pager'
@@ -31,6 +32,8 @@ export type Report = {
   pager?: boolean
   pageSizePicker?: boolean
   extra?: (ctx: Ctx) => ReactNode
+  /** Reload the list when these areas change on the server (WebSocket, lib/live.ts). */
+  live?: Area[]
 }
 
 const initial = (r: Report) => Object.fromEntries([r.main, ...(r.filters ?? [])].flatMap((f) => (f ? [[f.name, f.value ?? f.options?.[0]?.[0] ?? '']] : [])))
@@ -49,19 +52,24 @@ export function ReportPage({ report }: { report: Report }) {
   const [selected, setSelected] = useState(-1)
   const [tick, setTick] = useState(0)
   const latest = useRef(0)
+  const quiet = useRef(false)
 
   useEffect(() => { document.title = report.title }, [report.title])
   useEffect(() => { setForm(start()); setRequest(Object.fromEntries(query)) }, [search]) // eslint-disable-line
   useEffect(() => {
     const id = ++latest.current
-    setError('')
-    setSelected(-1)
+    // A live reload (server said the data changed) keeps the rows on screen until the new ones arrive, also if it fails.
+    const live = quiet.current
+    quiet.current = false
+    setSelected(-1) // rows may have moved
+    if (!live) setError('')
     loadPage(report.path, request).then(
-      (d) => { if (id === latest.current) setData(d) },
-      (e) => { if (id === latest.current) { setData(null); setError(errorText(e)) } },
+      (d) => { if (id === latest.current) { setData(d); setError('') } },
+      (e) => { if (id === latest.current && !live) { setData(null); setError(errorText(e)) } },
     )
     return () => { latest.current++ }
   }, [report.path, request, tick])
+  useLive(report.live, () => { quiet.current = true; setTick((t) => t + 1) })
 
   const vb = data ?? {}
   const rows = (Array.isArray(vb.Model) ? vb.Model : []) as Row[]

@@ -323,7 +323,7 @@ const merchantReport = (title: string, page: string, mid: Column[]): Report => (
 
 export const reports: Report[] = [
   {
-    title: 'All Members List', path: P + 'All-Member-List', wrapper: 'All_Member_List', rowClass: 'white-space', main,
+    title: 'All Members List', path: P + 'All-Member-List', live: ['members'], wrapper: 'All_Member_List', rowClass: 'white-space', main,
     filters: [pick('activationdate', L.dateType), ...dates, ...search(), text('downlinesearch', "Member's Downline"), pick('Side', L.memberSide),
       pick('ddlStatus', L.activationStatus), pick('ddlIDStatus', L.memberStatus)],
     columns: [serial(), { head: 'Userid', cell: (r) => <MemberLoginLink loginId={str(r, 'LoginId')} /> },
@@ -336,12 +336,12 @@ export const reports: Report[] = [
       { head: 'Password', cell: (r) => <MemberPassword row={r} /> }],
   },
   {
-    title: 'Paid Member List', path: P + 'All-Member-List-Paid', wrapper: 'All_Member_List_paid', rowClass: 'white-space', main, filters: memberFilters, footer: totalInr,
+    title: 'Paid Member List', path: P + 'All-Member-List-Paid', live: ['members'], wrapper: 'All_Member_List_paid', rowClass: 'white-space', main, filters: memberFilters, footer: totalInr,
     columns: [serial(), { head: 'Userid', cell: (r) => <MemberLoginLink loginId={str(r, 'LoginId')} /> }, col('Username', 'Username'), { head: 'Name', cell: (r) => <>{str(r, 'Membername')} {shield(r)}</> },
       dateCol('Join Date', 'Regdate', 'dd-MMM-yyyy HH:mm tt'), orNA('Activation Date', 'DOC'), packageCol(), amt('Total ', 'TOTALAMTBYID')],
   },
   {
-    title: 'Blocked Member List', path: P + 'Blocked-Member-List', rowClass: 'white-space',
+    title: 'Blocked Member List', path: P + 'Blocked-Member-List', live: ['members'], rowClass: 'white-space',
     filters: [pick('orderbydate', L.dateAscDesc), pick('ddlsearchDownline', [['', '- Search Blocked by Username -'], ['Indivisual', 'Indivisual'], ['Downline', 'Downline']]),
       pick('LeftRight', [['', '- Search Blocked -'], ['1', 'Left'], ['2', 'Right']]),
       ...search('Search text', [['', '- Search Option -'], ['loginid', 'Username'], ['membername', 'Name'], ['MOBILE', 'Mobile'], ['Emailid', 'Email ID']]), ...dates],
@@ -349,19 +349,19 @@ export const reports: Report[] = [
       clip('Remark', 'remark'), { head: 'Status', cell: (r, c) => <Unblock row={r} ctx={c} /> }],
   },
   {
-    title: 'My Downline list', path: P + 'MyDownlineList', main: text('plid', 'Search'), filters: memberFilters, empty: 'No record exists !',
+    title: 'My Downline list', path: P + 'MyDownlineList', live: ['members'], main: text('plid', 'Search'), filters: memberFilters, empty: 'No record exists !',
     columns: [serial(), col('Name', 'Name'), col('Username', 'userName', { width: '10%' }), amt('Amount', 'PaidBV'), col('Statename', 'status'), col('Cityname', 'CityName'), col('Mobile No.', 'Mobile'),
       col('Joining Date', 'RegDate', { width: '15%' }), { head: 'Activation Date', cell: (r) => (has(r, 'DOC') ? str(r, 'DOC') : 'Not Activated') },
       { head: 'C Points', cell: (r) => num(r, 'kitprice').toFixed(0) }],
     footer: (c) => cells('', '', '', '', '', '', '', '', 'Total BV', str(c.vb, 'totalBV')),
   },
   {
-    title: 'Gernation Member List', path: P + 'All-gernation-List', rowClass: 'white-space', main, filters: memberFilters, footer: totalInr,
+    title: 'Gernation Member List', path: P + 'All-gernation-List', live: ['members'], rowClass: 'white-space', main, filters: memberFilters, footer: totalInr,
     columns: [serial(), { head: 'Userid', cell: (r) => <MemberLoginLink loginId={str(r, 'LoginId')} /> }, col('Username', 'Username'), { head: 'Name', cell: (r) => <>{str(r, 'Membername')} {shield(r)}</> }, col('Parent Username', 'PARENTUSERNAME'),
       dateCol('Join Date', 'Regdate', 'dd-MMM-yyyy HH:mm tt'), orNA('Activation Date', 'DOC'), packageCol(true), amt('CP Points ', 'KITPRICE')],
   },
   {
-    title: 'Binary Downline', path: P + 'all-downline-member-list', empty: 'No record exists !',
+    title: 'Binary Downline', path: P + 'all-downline-member-list', live: ['members'], empty: 'No record exists !',
     filters: [pick('Side', L.memberSide), pick('orderbylevel', L.levelOrder), ...search('Search text'), text('FromLevel', 'Level from'), text('ToLevel', 'Level To')],
     columns: [serial(), col('Name', 'Name'), col('Username', 'userName'), col('Sponsor', 'sponser_username'), col('Parent', 'PARENTID'),
       { head: 'Side', cell: (r) => ['', 'Left', 'Right'][num(r, 'side')] ?? '' }, col('Level', 'EmpLevel'), amt('Purchase', 'kitprice'), col('Status', 'status')],
@@ -370,17 +370,17 @@ export const reports: Report[] = [
   levelReport('My Level Downline List', 'Level_DownLine', false),
   levelReport('Global Upline List', 'global-upline', true),
   {
-    title: 'BlockUnblock History', path: P + 'BlockUnblock-History', filters: [pick('orderbydate', L.dateOrder), ...search('Search text'), ...dates],
+    title: 'BlockUnblock History', path: P + 'BlockUnblock-History', live: ['members'], filters: [pick('orderbydate', L.dateOrder), ...search('Search text'), ...dates],
     columns: [serial(), col('Username', 'USERNAME'), col('Mobile', 'MOBILE'), col('Email Id', 'EMAILID'), col('Blocked ', 'Blocked_date'), col('Registration', 'REGDATE'), col('Activation', 'DOC'), col('Remark', 'REMARK')],
   },
   {
-    title: 'Direct Referral List', path: P + 'direct-referral-list', inlineFilters: true, empty: 'No record exists !',
+    title: 'Direct Referral List', path: P + 'direct-referral-list', live: ['members'], inlineFilters: true, empty: 'No record exists !',
     filters: [pick('orderbydate', L.dateAscDesc), day('fromDate', 'Join From Date'), day('toDate', 'Join To Date')],
     columns: [serial(), col('Username', 'UserName'), col('Name', 'Name'), col('Join Date', 'Regdate'), col('Activation Date', 'DOC'), col('Mobile No.', 'mobile'), col('Email ID', 'Emailid'),
       { head: 'Status', cell: (r) => (truthy(r, 'Active') ? <span style={{ color: '#66d203' }}>Active</span> : <span style={{ color: 'red' }}>In-Active</span>) }],
   },
   {
-    title: 'Member Wise INR Wallet Statements', path: P + 'Ewallet-statements',
+    title: 'Member Wise INR Wallet Statements', path: P + 'Ewallet-statements', live: ['wallet'],
     filters: walletFilters(pick('SearchField', L.crDr), pick('orderbydate', L.dateOrder), 'Enter Particular For Search'),
     columns: [serial(), col('Date', 'Date'), col('Username', 'Username'), col('Name', 'MemberName'), col('Mobile', 'Mobile'), ...crdr(isDr('type'), 'Amount', 'DRAMOUNT'), remarkCol('Particulars')],
     footer: some((c) => (
@@ -391,7 +391,7 @@ export const reports: Report[] = [
     )),
   },
   {
-    title: 'E-Wallet Statement', path: P + 'E-Wallet-Cr-Dr', filters: walletFilters(pick('orderbydate', L.dateOrder), pick('SearchField', L.crDr), 'Enter Remark For Search'),
+    title: 'E-Wallet Statement', path: P + 'E-Wallet-Cr-Dr', live: ['wallet'], filters: walletFilters(pick('orderbydate', L.dateOrder), pick('SearchField', L.crDr), 'Enter Remark For Search'),
     columns: [serial(), col('Process Date', 'Date'), col('Username', 'Username'), col('Name', 'MemberName'), col('Paymode', 'PAYMODE'), ...crdr(isDr('type'), 'Amount', 'DRAMOUNT'),
       { head: 'Remarks', cell: (r) => <span title={str(r, 'Particular')}>{str(r, 'Remark')}</span> }],
   },
@@ -442,13 +442,13 @@ export const reports: Report[] = [
   },
   matchIncome('Auto Purchase Income', 'auto-purchase-income'),
   {
-    title: 'Upgrade Member List', path: P + 'Upgrade-package-List', empty: 'No Record Found...', filters: [pick('orderbydate', L.dateOrder), ...search('Search Text'), ...dates],
+    title: 'Upgrade Member List', path: P + 'Upgrade-package-List', live: ['subscriptions', 'members'], empty: 'No Record Found...', filters: [pick('orderbydate', L.dateOrder), ...search('Search Text'), ...dates],
     columns: [col('Sr. No.', 'rownumber', { align: 'center' }), col('Username', 'username', { align: 'center' }), col(' Date', 'Date', { align: 'center' }),
       { head: 'Old Package ', align: 'center', cell: (r) => <>{str(r, 'OldTitle')} <span>({money(r, 'OldPrice')})</span></> },
       { head: 'New Package', align: 'center', cell: (r) => <>{str(r, 'NewTitle')} <span>({money(r, 'NewPrice')})</span></> }, col('PayMode', 'Paymode', { align: 'center' })],
   },
   {
-    title: 'Payout History', path: P + 'withdrawal-history', filters: [...search('Search Value'), pick('ListStatus', L.processPaid), pick('orderbydate', L.dateOrder), ...dates],
+    title: 'Payout History', path: P + 'withdrawal-history', live: ['withdrawals'], filters: [...search('Search Value'), pick('ListStatus', L.processPaid), pick('orderbydate', L.dateOrder), ...dates],
     columns: [running(), col('Date', 'DATE'), { head: 'Username', cell: (r) => `${str(r, 'USERNAME')} (${str(r, 'NAME')})` }, { head: 'Account No.', cell: (r) => <Account row={r} /> },
       amt('Withdrawal Amt', 'WITHDRAWALAMT'),
       { head: 'Status', cell: (r) => { const s = str(r, 'STATUS'); return s === 'Processed' || s === 'PAID' ? <span style={{ color: s === 'PAID' ? 'green' : 'pink' }}>{s.toUpperCase()}</span> : '' } }],
@@ -477,7 +477,7 @@ export const reports: Report[] = [
       { head: 'GA Key Status', cell: (r) => (get(r, 'QRCODEISACTIVE') == null ? '' : truthy(r, 'QRCODEISACTIVE') ? 'Enable' : 'Disable') }],
   },
   {
-    title: 'All Ticket List', path: P + 'All-Ticket',
+    title: 'All Ticket List', path: P + 'All-Ticket', live: ['tickets'],
     filters: [pick('orderbydate', L.dateAscDesc), pick('status', [['0', '-Select Status-'], ['1', 'Unattended'], ['2', 'Pending'], ['3', 'Inprocess'], ['4', 'Solved']]),
       ...search('Search Text', [['', '- Search Option -'], ['1', 'Ticket No.'], ['2', 'Name'], ['3', 'Username'], ['4', 'Category'], ['5', 'Mobile']]), ...dates],
     columns: [serial(), col('Date', 'date'), col('Ticket No.', 'ticketno'), col('Username', 'username'), col('Name', 'name'), col('Mobile', 'PHONE'), col('Category', 'categoryname'),

@@ -314,7 +314,7 @@ function FundRequest({ row, ctx }: { row: Row; ctx: Ctx }) {
 const payModes = (first: string) => (vb: Row): L.Option[] => [['', first], ...rowsOf(vb.PayModes).map((p): L.Option => [str(p, 'pmoid'), str(p, 'paymode')])]
 
 const fundRequests: Report = {
-  title: 'E-Wallet Topup', path: P + 'Ewallet-Request-List', wrapper: 'Fund_Management_list', rowClass: 'white-space',
+  title: 'E-Wallet Topup', path: P + 'Ewallet-Request-List', live: ['fund-requests'], wrapper: 'Fund_Management_list', rowClass: 'white-space',
   excelParams: { DownloadProcessedExcelOpen: 'Export Excel' },
   filterOptions: (vb) => ({ PaymentMode: payModes('-Payment Mode-')(vb) }),
   filters: [
@@ -366,7 +366,7 @@ function CpStatus({ row, ctx }: { row: Row; ctx: Ctx }) {
 }
 
 const cpRequests: Report = {
-  title: 'CP Point Request', path: P + 'cppointrequest', excel: 'none', pageSizePicker: false, empty: 'No record found.',
+  title: 'CP Point Request', path: P + 'cppointrequest', live: ['cp-requests'], excel: 'none', pageSizePicker: false, empty: 'No record found.',
   filters: [{ name: 'fromDate', label: 'From Date', kind: 'date' }, { name: 'toDate', label: 'To Date', kind: 'date' }],
   columns: [col('S.No.', 'RowNumber'), col('Request Date', 'WithdrawalDateTime'), col('Merchant ID', 'MDID'), amt('Request Amount', 'WithdrawalAmount'),
     { head: 'Status', cell: (r, c) => <CpStatus key={str(r, 'TMDWRID')} row={r} ctx={c} /> }],
@@ -434,7 +434,7 @@ function Subscription({ row, ctx }: { row: Row; ctx: Ctx }) {
 }
 
 const subscriptions: Report = {
-  title: 'Sales Report', path: P + 'subscription-request', empty: 'No Record Exists .....',
+  title: 'Sales Report', path: P + 'subscription-request', live: ['subscriptions'], empty: 'No Record Exists .....',
   filterOptions: (vb) => ({
     PaymentMode: payModes('-Payment Mode-')(vb),
     package: [['', '-Select Package-'], ...rowsOf(vb.Packages).map((p): L.Option => [str(p, 'subscriptionheading'), str(p, 'subscriptionheading')])],
@@ -570,7 +570,7 @@ export function BankWithdrawals() {
     showSuccess(`Payment successfully ${{ 1: 'paid', 2: 'Rejected', 3: 'Hold' }[f.status]}.`)
   })
   const report: Report = {
-    title: 'Bank Withdrawal Request Report', path: P + 'Bank-Withdrawal-Request', wrapper: 'panel-body',
+    title: 'Bank Withdrawal Request Report', path: P + 'Bank-Withdrawal-Request', live: ['withdrawals'], wrapper: 'panel-body',
     filters: [
       { name: 'orderbydate', options: L.dateAscDesc }, { name: 'Side', options: [['0', '--Select Side--'], ['1', 'Left'], ['2', 'Right']] },
       { name: 'SearchField', options: [['', '- Search By -'], ['username', 'Username'], ['Name', 'Name'], ['mobile', 'Contact No.'], ['AccountHolderName', 'A/c HolderName'], ['BankName', 'Bank Name'], ['AccountNo', 'A/c Number'], ['IFSCCODE', 'IFSC']] },

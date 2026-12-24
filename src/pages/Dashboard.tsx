@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { call, errorText, loadPage, type Row } from '../lib/api'
 import { get, money, num, str, truthy } from '../lib/format'
+import { useLive, type Area } from '../lib/live'
 
 const P = '/AdminPanel/'
 const list = (vb: Row, name: string) => (Array.isArray(get(vb, name)) ? get(vb, name) : []) as Row[]
@@ -80,6 +81,8 @@ const MEMBERS = [
   ['sessions-analytics', 'free', 'Free Customer', 'InactiveMember', 'All-Member-List-free', '#FDAC41'],
   ['bounce-rate-analytics', 'free', 'Blocked', 'BlockMember', 'Blocked-Member-List', '#FF5B5C'],
 ] as const
+/** Dashboard boxes count members, KYC, e-wallet requests, payouts and sales: reload when one of them changes. */
+const LIVE: Area[] = ['members', 'kyc', 'fund-requests', 'withdrawals', 'subscriptions', 'wallet']
 const LOGINS = [['Max Login', 'bx-up-arrow-circle text-primary', 'Max'], ['minimum login', 'bx-down-arrow-circle icon-light', 'Min']] as const
 
 export function Dashboard() {
@@ -93,10 +96,13 @@ export function Dashboard() {
   const [salesPeriod, setSalesPeriod] = useState<'monthly' | 'annually'>('monthly')
   const [salesTrend, setSalesTrend] = useState<Row[]>([])
   const [salesTrendError, setSalesTrendError] = useState('')
+  const [tick, setTick] = useState(0)
+  useLive(LIVE, () => setTick((t) => t + 1))
   useEffect(() => {
     let alive = true
     document.title = 'Dashboard'
-    loadPage(`${P}Dashboard`, {}).then((d) => { if (alive) setVb(d) }, (e) => { if (alive) setError(errorText(e)) })
+    // A live reload (tick > 0) keeps the figures on screen if it fails.
+    loadPage(`${P}Dashboard`, {}).then((d) => { if (alive) { setVb(d); setError('') } }, (e) => { if (alive && !tick) setError(errorText(e)) })
     call<Row>(`${P}Income-Wallet-Transfer-Summary`, {}, 'GET').then(
       (d) => {
         if (alive) {
@@ -104,10 +110,10 @@ export function Dashboard() {
           setCashbackTransfers(Array.isArray(d.recentTransfers) ? d.recentTransfers as Row[] : [])
         }
       },
-      (e) => { if (alive) setCashbackError(errorText(e)) },
+      (e) => { if (alive && !tick) setCashbackError(errorText(e)) },
     )
     return () => { alive = false }
-  }, [])
+  }, [tick])
   useEffect(() => {
     let alive = true
     setSalesTrendError('')
@@ -116,7 +122,7 @@ export function Dashboard() {
       (e) => { if (alive) setSalesTrendError(errorText(e)) },
     )
     return () => { alive = false }
-  }, [salesPeriod])
+  }, [salesPeriod, tick])
   if (!vb) return <section className="panel"><div className="panel-body"><p className={`p-3 ${error ? 'text-danger' : ''}`}>{error || 'Loading...'}</p></div></section>
 
   const ws = get(vb, 'Wallet_Summary') as Row | null

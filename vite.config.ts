@@ -11,6 +11,8 @@ export default defineConfig(({ mode }) => {
     '^/admin/': { target, changeOrigin: true },
     '^/KYC_Images/': { target, changeOrigin: true, rewrite: (p: string) => '/uploads' + p },
     '^/uploads/': { target, changeOrigin: true },
+    // Live updates (WebSocket, src/lib/live.ts)
+    '^/ws$': { target, changeOrigin: true, ws: true },
   }
 
   return {

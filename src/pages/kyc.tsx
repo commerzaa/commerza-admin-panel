@@ -65,7 +65,7 @@ const day = (head: string, field: string): Column => ({
 })
 
 export const kycReport: Report = {
-  title: 'Member KYC List', path: '/AdminPanel/Member-KYC-List', rowClass: 'white-space', empty: 'No Record Found',
+  title: 'Member KYC List', path: '/AdminPanel/Member-KYC-List', live: ['kyc'], rowClass: 'white-space', empty: 'No Record Found',
   filters: [
     { name: 'SearchAllStatus', options: [['', 'Search All Status'], ['0', 'Pending'], ['1', 'Inprocess'], ['2', 'Approved'], ['3', 'Rejected']] },
     { name: 'KYCAttempt', options: [['0', '--KYC Type--'], ['1', 'Re-Attempt KYC'], ['2', 'Fresh KYC']] },
